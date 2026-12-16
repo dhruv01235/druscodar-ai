@@ -1,0 +1,11 @@
+data/
+__pycache__/
+*.pyc
+.vercel
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.zip
+.secret

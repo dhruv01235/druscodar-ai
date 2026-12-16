@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Druscodar AI — AI Coding Agent</title><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link id="editortheme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css"></head>
+<body>
+<header><b>⚡ Druscodar AI</b><span id="who"></span>
+<nav><button id="logoutbtn" onclick="logout()">Logout</button><button id="mfabtn" onclick="enableMfa()">MFA On Karo</button><button onclick="show('landing')">Home</button><button onclick="show('ide')">IDE</button><button onclick="show('pricing')">Pricing</button><button onclick="show('admin')">Admin</button><button onclick="show('setup')">⚙️ Model Setup</button><button onclick="show('themes')">🎭 Mood Theme</button></nav></header>
+<section id="landing">
+<h1>6 AI agents. Ek workspace. Patch approve kiye bina kuch apply nahi.</h1>
+<p>Planner → Coder → Reviewer → Debugger → Security → Test. Diff dekho, checkpoint ke saath approve karo, galti ho to rollback.</p>
+<div class="cards"><div class="card"><h3>🛡️ Safe by design</h3><p>Command approval, path-traversal protection, audit log, MFA.</p></div>
+<div class="card"><h3>🧠 Model router</h3><p>OpenAI, Anthropic ya local Ollama — key na ho to demo mode.</p></div>
+<div class="card"><h3>↩️ Checkpoint/rollback</h3><p>Har patch se pehle git checkpoint.</p></div></div>
+<div class="auth"><h3>Login / Register</h3>
+<input id="email" placeholder="email"><input id="password" type="password" placeholder="password (8+)"><input id="totp" placeholder="TOTP (agar MFA on hai)">
+<button onclick="auth('register')">Register</button><button onclick="auth('login')">Login</button><p id="authmsg"></p></div>
+</section>
+<section id="ide" hidden>
+<div class="ide">
+<aside><h3>Files</h3><ul id="files"></ul><button onclick="loadFiles()">Refresh</button>
+<button onclick="showNewFile()">New file</button><button onclick="deleteFile()">Delete file</button></aside>
+<main><div class="bar"><span id="curfile">main.py</span>
+<span class="langpick"><input id="langsearch" placeholder="🌐 Language search karo (C, Java, Python…)" autocomplete="off"
+ oninput="filterLangs()" onfocus="filterLangs()" onkeydown="langKey(event)">
+<div id="langdrop" class="langdrop" hidden></div></span>
+<span id="curlang" class="curlang">Python</span>
+<button onclick="runFile()">▶ Run</button><button onclick="saveFile()">Save</button>
+<button onclick="checkpoint()">Checkpoint</button></div><textarea id="editor"></textarea>
+<div class="term"><input id="cmd" placeholder="terminal: ls / python3 --version / git status"><button onclick="runCmd()">Run</button>
+<pre id="termout"></pre></div></main>
+<aside class="agent"><h3>Agent Panel</h3><textarea id="taskprompt" placeholder="Task likho, jaise: main.py mein greeting improve karo"></textarea>
+<button id="runagentbtn" onclick="runAgent()">▶ 6-Agent Pipeline Chalao</button><div id="steps"></div>
+<h4>Patch Diff</h4><pre id="diff"></pre>
+<button id="approve" onclick="patchAction('approve')" disabled>✅ Approve Patch</button>
+<button id="reject" onclick="patchAction('reject')" disabled>❌ Reject</button>
+<button onclick="rollback()">↩️ Rollback</button><p id="agentmsg"></p></aside>
+</div></section>
+<div id="newfiledlg" class="dlg" hidden><div class="dlgbox"><h3>New File</h3>
+<label>Language (search + dropdown)</label>
+<span class="langpick"><input id="nflangsearch" placeholder="Language search karo…" autocomplete="off"
+ oninput="filterNfLangs()" onfocus="filterNfLangs()" onkeydown="nfLangKey(event)">
+<div id="nflangdrop" class="langdrop" hidden></div></span>
+<label>File name (extension apne aap lagega)</label>
+<input id="nfname" placeholder="jaise main, app, index">
+<p id="nfpreview"></p>
+<label><input type="checkbox" id="nftemplate" checked style="width:auto"> Starter template daalo</label><br>
+<button onclick="createNewFile()">Create</button><button onclick="hideNewFile()">Cancel</button>
+</div></div>
+<section id="setup" hidden>
+<h2>⚙️ Model Setup — 1 minute mein taiyaar</h2>
+<p id="setupcurrent"></p>
+<div class="card"><h3>Step 1 — Laptop ke local models</h3>
+<p>Ollama / LM Studio / llama.cpp / Jan / GPT4All mein jo model download hai, yahan apne aap dikhega. Ek click mein select karo — API key nahi chahiye, free chalega.</p>
+<p><small>💡 Local model ke liye app laptop par local chalana recommended hai (<code>http://127.0.0.1:8765</code>) — hosted HTTPS site se Chrome local network rok sakta hai.</small></p>
+<button onclick="detectLocal()">🔍 Local models dhoondo</button>
+<p id="localmsg"></p>
+<div id="localmodels"></div></div>
+<div class="card" style="margin-top:14px"><h3>Step 2 — Ya cloud API key se chalao</h3>
+<p>Local model nahi hai? Provider chuno, API key daalo, model select karo. Koi bhi model chalega.</p>
+<label>Provider (search + dropdown)</label>
+<span class="langpick"><input id="provsearch" placeholder="Provider search karo (OpenAI, Groq, Gemini…)" autocomplete="off"
+ oninput="filterProvs()" onfocus="filterProvs()" onkeydown="provKey(event)">
+<div id="provdrop" class="langdrop" hidden></div></span>
+<div id="baseurlrow" hidden><label>Base URL</label>
+<input id="baseurl" placeholder="https://your-endpoint/v1"></div>
+<label>API Key</label>
+<input id="apikey" type="password" placeholder="API key yahan daalo (save ke baad dikhegi nahi)">
+<button onclick="fetchCloudModels()">Model list lao</button>
+<label>Model (search + dropdown, ya naam khud likho)</label>
+<span class="langpick"><input id="modelsearch" placeholder="Model search karo ya naam likho…" autocomplete="off"
+ oninput="filterModels()" onfocus="filterModels()" onkeydown="modelKey(event)">
+<div id="modeldrop" class="langdrop" hidden></div></span>
+<p id="modelsel"></p>
+<button onclick="testSetup()">🧪 Test karo</button>
+<button onclick="saveSetup()">✅ Save karo</button>
+<button onclick="clearSetup()">Hatao (demo mode)</button>
+<p id="setupmsg"></p></div>
+</section>
+<section id="themes" hidden>
+<h2>🎭 Mood ke hisaab se theme</h2>
+<p>Abhi ki theme: <b id="curtheme">Focus</b></p>
+<span class="langpick"><input id="themesearch" placeholder="Theme search karo (calm, hacker, sunset…)" autocomplete="off"
+ oninput="filterThemes()" onfocus="filterThemes()" onkeydown="themeKey(event)">
+<div id="themedrop" class="langdrop" hidden></div></span>
+<label style="display:block;margin:12px 0"><input type="checkbox" id="autotheme" style="width:auto"
+ onchange="toggleAutoTheme()"> ⏰ Time ke hisaab se theme apne aap badlo
+ <small id="autosuggest"></small></label>
+<div id="themecards" class="themecards"></div>
+</section>
+<section id="pricing" hidden><h2>Pricing</h2><div id="plans" class="cards"></div></section>
+<section id="admin" hidden><h2>Admin Metrics</h2><button onclick="loadAdmin()">Load</button><pre id="metrics"></pre></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/loadmode.min.js"></script>
+<script>CodeMirror.modeURL="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/%N/%N.min.js";</script>
+<script src="/app.js"></script></body></html>

@@ -1,0 +1,12 @@
+Druscodar AI - Windows par chalana (bina command likhe)
+
+1. Zip par right-click karke "Extract All" karo.
+2. Extract hue folder mein START-Druscodar.bat par double-click karo.
+3. Browser apne aap khulega: http://127.0.0.1:8765
+4. Pehli baar Register karo. Setup wizard mein Ollama ke download kiye
+   models apne aap dikhenge - model par click karte hi select + save hoga.
+5. Agar purana version pehle chala tha, browser mein Ctrl+F5 dabao.
+6. Band karne ke liye kaali window mein Ctrl+C dabao.
+
+Python na ho to launcher khud bata dega aur download page khol dega.
+Install karte time "Add Python to PATH" par tick zaroor karna.
