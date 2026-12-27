@@ -14,11 +14,14 @@ class AgentButton(unittest.TestCase):
             self.assertLess(time.time()-t,5); self.assertEqual(prov,'demo-fallback'); self.assertIn('Plan',text)
     def test_parallel_bounded(self):
         from dhruvcoder import agents
-        def slow(*a,**k): time.sleep(2); return 'ok','mock'
+        def slow(prompt_text,agent,*a,**k):
+            time.sleep(2)
+            # Coder ko asal code block do, warna pipeline error path par
+            # jaati hai aur explainer step banta hi nahi (6 steps).
+            if agent=='coder': return '```python\nprint("hi")\n```','mock'
+            return 'ok','mock'
         with mock.patch.object(agents.models,'complete',side_effect=slow), \
-             mock.patch.object(agents,'propose_patch',return_value={'id':1,'diff':'','path':'main.py'}), \
-             mock.patch.object(agents.db,'execute',return_value=1), \
              mock.patch.object(agents.db,'audit',return_value=None):
             t=time.time(); d=agents.orchestrate(1,'task'); dt=time.time()-t
-            self.assertEqual(len(d['steps']),6); self.assertLess(dt,5)  # parallel, not 12s
+            self.assertEqual(len(d['steps']),7); self.assertLess(dt,5)  # parallel, not 12s
 if __name__=='__main__': unittest.main()

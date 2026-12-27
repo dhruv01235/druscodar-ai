@@ -1,96 +1,356 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Druscodar AI — AI Coding Agent</title><link rel="stylesheet" href="/style.css">
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Druscodar AI — AI Coding Agent jo Code Banata aur Samjhata Hai</title>
+<meta name="description" content="Druscodar AI students ke liye AI coding agent hai: 6 AI agents code banate aur sudhaarte hain, Explainer har line teacher ki tarah Hinglish mein samjhata hai. Bina API key roz 5 project free. Standard ₹149/month, API hum denge.">
+<meta name="keywords" content="Druscodar AI, Druscodar, AI coding agent, code samjhao, Hinglish coding teacher, AI code generator India, students ke liye coding AI, viva quiz, error fix, Python project, browser game banao, bina API key free coding">
+<meta name="author" content="Druscodar AI">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="IN-UP">
+<meta name="geo.placename" content="Agra, Uttar Pradesh, India">
+<link rel="canonical" href="https://druscodar-ai.vercel.app/">
+<link rel="alternate" type="text/plain" title="Druscodar AI — llms.txt (AI search ke liye)" href="/llms.txt">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d2582">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Druscodar AI">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://druscodar-ai.vercel.app/">
+<meta property="og:title" content="Druscodar AI — AI Coding Agent jo Code Banata aur Samjhata Hai">
+<meta property="og:description" content="6 AI agents code banate hain, Explainer har line teacher ki tarah Hinglish mein samjhata hai. Bina API key roz 5 project free.">
+<meta property="og:image" content="https://druscodar-ai.vercel.app/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Druscodar AI logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Druscodar AI — AI Coding Agent jo Code Banata aur Samjhata Hai">
+<meta name="twitter:description" content="Students ke liye AI coding teacher: code banao, har line Hinglish mein samjho. Bina API key roz 5 project free.">
+<meta name="twitter:image" content="https://druscodar-ai.vercel.app/logo-512.png">
+<meta name="twitter:image:alt" content="Druscodar AI logo">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://druscodar-ai.vercel.app/#organization","name":"Druscodar AI","url":"https://druscodar-ai.vercel.app/","logo":"https://druscodar-ai.vercel.app/logo-512.png","description":"Druscodar AI students ke liye AI coding agent hai jo code banata hai aur har line teacher ki tarah Hinglish mein samjhata hai.","address":{"@type":"PostalAddress","addressLocality":"Agra","addressRegion":"Uttar Pradesh","addressCountry":"IN"}},
+{"@type":"WebSite","@id":"https://druscodar-ai.vercel.app/#website","name":"Druscodar AI","alternateName":"Druscodar","url":"https://druscodar-ai.vercel.app/","inLanguage":["en-IN","hi-IN"],"publisher":{"@id":"https://druscodar-ai.vercel.app/#organization"}},
+{"@type":"SoftwareApplication","@id":"https://druscodar-ai.vercel.app/#app","name":"Druscodar AI","applicationCategory":"DeveloperApplication","operatingSystem":"Web, Windows","url":"https://druscodar-ai.vercel.app/","image":"https://druscodar-ai.vercel.app/logo-512.png","description":"6 AI agents (Planner, Coder, Reviewer, Debugger, Security, Test) code banate aur sudhaarte hain; Explainer poora code lesson ki tarah Hinglish mein samjhata hai. Templates, Viva Quiz, Error Fix, share link, live link, assignment report PDF aur Windows desktop version.","featureList":["6 AI coding agents","Lesson-style Hinglish code explanation","Bina API key roz 5 project free","11 project templates","Viva Quiz","Error Fix","Share link aur live link","Assignment report PDF","Windows desktop version","66 programming languages"],"offers":[
+{"@type":"Offer","name":"Free","price":"0","priceCurrency":"INR","description":"Bina API key roz 5 project free (Druscodar Free API); apni key/local model par roz 20 runs."},
+{"@type":"Offer","name":"Standard","price":"149","priceCurrency":"INR","description":"API hum denge. Mahine ke 100 credits, roz zyada se zyada 15."},
+{"@type":"Offer","name":"Pro","price":"399","priceCurrency":"INR","description":"API hum denge. Mahine ke 300 credits, multi-file, zip, assignment PDF."},
+{"@type":"Offer","name":"Team","price":"1199","priceCurrency":"INR","description":"API hum denge. Mahine ke 1000 credits."},
+{"@type":"Offer","name":"Pro (Apni Key)","price":"99","priceCurrency":"INR","description":"Apni API key ya local model (Ollama) walon ke liye Pro features."}]},
+{"@type":"FAQPage","@id":"https://druscodar-ai.vercel.app/#faq","mainEntity":[
+{"@type":"Question","name":"Druscodar AI kya hai?","acceptedAnswer":{"@type":"Answer","text":"Druscodar AI students ke liye ek AI coding agent hai. 6 AI agents code banate aur sudhaarte hain, aur Explainer poora code teacher ki tarah lesson-style Hinglish mein samjhata hai, taaki student project present bhi kar sake aur exam mein bhi likh sake."}},
+{"@type":"Question","name":"Druscodar AI ka daam kitna hai?","acceptedAnswer":{"@type":"Answer","text":"Free plan ₹0 hai. Standard ₹149/month (100 credits, API hum denge), Pro ₹399/month (300 credits), Team ₹1199/month (1000 credits). Jinke paas apni API key ya Ollama hai unke liye Pro (Apni Key) ₹99/month hai."}},
+{"@type":"Question","name":"Kya Druscodar AI bina API key ke free chalta hai?","acceptedAnswer":{"@type":"Answer","text":"Haan. Free plan mein bina API key ke roz 5 project bilkul free bante hain (Druscodar Free API). Apna local model ya apni API key lagao to roz 20 runs milte hain."}},
+{"@type":"Question","name":"Druscodar AI kiske liye hai?","acceptedAnswer":{"@type":"Answer","text":"School aur college students, coding seekhne wale beginners, aur coding/computer classes ke liye — jise code banana bhi hai aur samajhna bhi hai, sirf copy nahi karna."}},
+{"@type":"Question","name":"Druscodar AI kahan ka hai?","acceptedAnswer":{"@type":"Answer","text":"Druscodar AI India ka product hai, Agra, Uttar Pradesh se. Iski official website https://druscodar-ai.vercel.app hai."}}]}
+]}
+</script>
+<link rel="stylesheet" href="/style.css?v=20261227f">
+<script>try{if(document.cookie.indexOf('dc_csrf=')>=0)document.documentElement.classList.add('loggedin')}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link id="editortheme" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css"></head>
 <body>
-<header><b>⚡ Druscodar AI</b><span id="who"></span>
-<nav><button id="logoutbtn" onclick="logout()">Logout</button><button id="mfabtn" onclick="enableMfa()">MFA On Karo</button><button onclick="show('landing')">Home</button><button onclick="show('ide')">IDE</button><button onclick="show('pricing')">Pricing</button><button onclick="show('admin')">Admin</button><button onclick="show('setup')">⚙️ Model Setup</button><button onclick="show('themes')">🎭 Mood Theme</button></nav></header>
+<header>
+<a class="brand" href="#" data-act="show" data-arg="landing"><img class="brandlogo" src="/logo-64.png" alt="Druscodar AI logo" width="34" height="34"> Druscodar AI</a>
+<nav class="mainnav" aria-label="Main">
+<button data-nav="landing" data-act="show" data-arg="landing">Home</button>
+<button data-nav="ide" data-act="show" data-arg="ide">IDE</button>
+<button data-nav="templates" data-act="show" data-arg="templates">🧩 Templates</button>
+<button data-nav="pricing" data-act="show" data-arg="pricing">Pricing</button>
+<button data-nav="account" id="accountbtn" data-act="show" data-arg="account" hidden>👤 Mera Account</button>
+<button data-act="goto" data-arg="/support">🆘 Support</button>
+<button data-nav="admin" id="adminbtn" data-act="show" data-arg="admin" hidden>Admin</button>
+</nav>
+<div class="headright">
+<a id="downloadbtn" class="downloadbtn" href="/download/DruscodarAI-Windows.zip" download title="Windows laptop ke liye desktop version — Python install karne ki zaroorat nahi">⬇️ Download (Windows)</a>
+<span id="who"></span>
+<button id="loginbtn" data-act="goAuth">Login / Register</button>
+<span class="menuwrap">
+<button id="settingsbtn" aria-haspopup="true" aria-expanded="false" data-act="toggleSettings">⚙️ Settings ▾</button>
+<span id="settingsmenu" class="settingsmenu" role="menu" hidden>
+<button role="menuitem" id="setupbtn" data-act="closeShow" data-arg="setup">🧠 Model Setup</button>
+<button role="menuitem" data-act="closeShow" data-arg="themes">🎭 Mood Theme</button>
+<button role="menuitem" id="logoutbtn" data-act="closeLogout">🚪 Logout</button>
+</span></span>
+</div></header>
+
 <section id="landing">
-<h1>6 AI agents. Ek workspace. Patch approve kiye bina kuch apply nahi.</h1>
-<p>Planner → Coder → Reviewer → Debugger → Security → Test. Diff dekho, checkpoint ke saath approve karo, galti ho to rollback.</p>
-<div class="cards"><div class="card"><h3>🛡️ Safe by design</h3><p>Command approval, path-traversal protection, audit log, MFA.</p></div>
-<div class="card"><h3>🧠 Model router</h3><p>OpenAI, Anthropic ya local Ollama — key na ho to demo mode.</p></div>
-<div class="card"><h3>↩️ Checkpoint/rollback</h3><p>Har patch se pehle git checkpoint.</p></div></div>
-<div class="auth"><h3>Login / Register</h3>
-<input id="email" placeholder="email"><input id="password" type="password" placeholder="password (8+)"><input id="totp" placeholder="TOTP (agar MFA on hai)">
-<button onclick="auth('register')">Register</button><button onclick="auth('login')">Login</button><p id="authmsg"></p></div>
+<div class="hero">
+<div class="herotext">
+<p class="herotag">Students ke liye AI coding teacher</p>
+<h1>Code banao, 6 AI agents se sudharwao — aur har line teacher ki tarah samjho.</h1>
+<p class="herosub">Task apni bhasha mein likho. <b>Planner</b> plan banata hai, <b>Coder</b> code likhta hai, phir <b>Explainer</b> poora code lesson ki tarah samjhata hai — loop, function, har concept chhote example ke saath, taaki tum project present bhi kar sako aur exam mein bhi likh sako. Patch tabhi lagta hai jab tum rang wala diff dekhkar approve karo.</p>
+<div class="herocta">
+<button class="ctabig" data-act="goAuth" data-arg="register">Free mein shuru karo →</button>
+<a class="ctabig downloadcta" href="/download/DruscodarAI-Windows.zip" download>⬇️ Desktop Download (Windows, ~11 MB)</a>
+<button class="ctaghost" data-act="show" data-arg="pricing">Pricing dekho</button>
+</div>
+<p class="heronote">🎁 <b>Free plan: bina API key ke roz 5 project bilkul free</b> (Druscodar Free API) — register karo aur seedha code banao. Apna local model ya apni API key lagao to roz 20 runs. Standard ₹149/mo se API hum dete hain — key daalne ka jhanjhat hi nahi.</p>
+<p class="heronote">💻 <b>Laptop par chalana hai?</b> Desktop version download karo — zip extract karke <code>START-Druscodar.bat</code> par double-click, browser mein app khul jayega. <b>Python alag se install karne ki zaroorat nahi</b> (andar hi hai). Local version mein terminal/run bhi chalta hai aur Ollama ke models khud mil jate hain. 📱 Phone par yahi website kholo — bina key roz 5 project free bante hain, ya apni Gemini API key laga kar chalao.</p>
+</div>
+<div class="mockwrap" role="img" aria-label="Druscodar AI IDE ki jhalak: files, code editor aur agent panel jismein planner aur coder ho chuke hain aur explainer code samjha raha hai">
+<div class="mock">
+<div class="mockbar"><i></i><i></i><i></i><span>Druscodar AI — IDE</span></div>
+<div class="mockbody">
+<div class="mockfiles"><b>Files</b><span>📄 index.html</span><span>📄 main.py</span><span>📁 games</span><span class="mockindent">📄 snake.html</span></div>
+<div class="mockcode"><span class="mc-file">index.html</span>
+<code><span class="tk-k">let</span> score = <span class="tk-n">0</span>;
+<span class="tk-k">function</span> <span class="tk-f">eatFood</span>() {
+  score += <span class="tk-n">10</span>;
+  <span class="tk-c">// khana khaya, score badha</span>
+}</code>
+<div class="mockdiff"><span class="md-add">+ score += 10;</span><span class="md-del">− score = score + 1;</span></div>
+</div>
+<div class="mockagent"><b>Agent Panel</b>
+<span class="mockstage done">✓ Planner — plan taiyaar</span>
+<span class="mockstage done">✓ Coder — code taiyaar</span>
+<span class="mockstage run">⏳ Explainer — samjha raha hai…</span>
+<span class="mockstage wait">○ Reviewer</span>
+<div class="mocklesson"><b>📖 Lesson 1: Function kya hai?</b><br>Function ek reusable kaam hai — ek baar likho, jab chaho bulao. <i>Chhota example:</i> <code>eatFood()</code> har baar score badhata hai.</div>
+</div>
+</div></div>
+<p class="mockcap">IDE ki jhalak — asal app login ke baad khulta hai.</p>
+</div>
+</div>
+
+<h2>Druscodar AI mein kya-kya milta hai</h2>
+<div class="cards">
+<div class="card"><h3>📖 Lesson-style samjhais</h3><p>Sirf code nahi milta — Explainer har concept (loop, array, function…) ko “ye hota kya hai, is code mein kaise kaam karta hai, chhota example” ke saath samjhata hai. Beginner bhi present kar sakta hai.</p></div>
+<div class="card"><h3>🛡️ Approve kiye bina kuch nahi</h3><p>Har badlaav pehle hari-laal diff mein dikhta hai. Approve karne par checkpoint banta hai, galti ho to rollback. Terminal command bhi tumhari approval ke bina nahi chalta.</p></div>
+<div class="card"><h3>🧩 Templates, Viva Quiz, Error-Fix</h3><p>Ek click mein ready project (game, calculator, to-do…) lesson samjhais ke saath. Bane code par viva jaise sawal-jawab, aur error chipkao to wajah + fix teacher ki bhasha mein.</p></div>
+<div class="card"><h3>🎁 Bina key roz 5 project free</h3><p>Key nahi hai? Koi baat nahi — Druscodar Free API se roz 5 project bina kuch lagaye banao. Chaaho to laptop ka local model (Ollama…) ya apni API key bhi laga sakte ho. 66 languages support.</p></div>
+</div>
+
+<div class="auth" id="authbox">
+<div class="authtabs" role="tablist" aria-label="Login ya Register">
+<button id="tab-login" role="tab" aria-selected="true" class="authtab sel" data-act="authTab" data-arg="login">Login</button>
+<button id="tab-register" role="tab" aria-selected="false" class="authtab" data-act="authTab" data-arg="register">Register</button>
+</div>
+<h3 id="authtitle">Wapas swagat hai 👋</h3>
+<form id="authform">
+<label for="email">Email</label>
+<input id="email" type="email" placeholder="tumhara@email.com" autocomplete="email">
+<label for="password">Password <small id="pwhint" hidden>(naya account: kam se kam 10 character, akshar + number)</small></label>
+<span class="pwfield"><input id="password" type="password" placeholder="password" autocomplete="current-password"><button type="button" id="showpw" class="eyebtn" aria-label="Password dikhao" aria-pressed="false" title="Password dikhao" data-act="toggleSecret" data-arg="password" data-arg2="Password"><svg class="eyeon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eyeoff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></span>
+<button id="authsubmit" class="ctabig" type="submit">Login karo</button>
+</form>
+<p id="cloudnote" class="heronote" hidden></p>
+<p><button type="button" class="linkbtn" data-act="forgotPassword">Password bhool gaye?</button></p>
+<p id="authmsg" role="status"></p>
+</div>
+
+<div class="docwrap" id="faq">
+<h2>Druscodar AI — aam sawaal-jawaab</h2>
+<h3>Druscodar AI kya hai?</h3>
+<p>Druscodar AI students ke liye ek AI coding agent hai. 6 AI agents code banate aur sudhaarte hain, aur Explainer poora code teacher ki tarah lesson-style Hinglish mein samjhata hai — taaki student project present bhi kar sake aur exam mein bhi likh sake.</p>
+<h3>Druscodar AI ka daam kitna hai?</h3>
+<p>Free plan ₹0 hai. Standard ₹149/month (100 credits, API hum denge), Pro ₹399/month (300 credits), Team ₹1199/month (1000 credits). Jinke paas apni API key ya Ollama hai, unke liye Pro (Apni Key) ₹99/month hai.</p>
+<h3>Kya Druscodar AI bina API key ke free chalta hai?</h3>
+<p>Haan. Free plan mein bina API key ke roz 5 project bilkul free bante hain (Druscodar Free API). Apna local model ya apni API key lagao to roz 20 runs milte hain.</p>
+<h3>Druscodar AI kiske liye hai?</h3>
+<p>School aur college students, coding seekhne wale beginners, aur coding/computer classes ke liye — jise code banana bhi hai aur samajhna bhi hai, sirf copy nahi karna.</p>
+<h3>Druscodar AI kahan ka hai?</h3>
+<p>Druscodar AI India ka product hai, Agra, Uttar Pradesh se. Iski official website yahi hai: druscodar-ai.vercel.app. Zyada jaankari ke liye <a href="/about">About Druscodar AI</a> aur <a href="/faq">FAQ page</a> dekho.</p>
+</div>
 </section>
+
 <section id="ide" hidden>
-<div class="ide">
-<aside><h3>Files</h3><ul id="files"></ul><button onclick="loadFiles()">Refresh</button>
-<button onclick="showNewFile()">New file</button><button onclick="deleteFile()">Delete file</button></aside>
-<main><div class="bar"><span id="curfile">main.py</span>
-<span class="langpick"><input id="langsearch" placeholder="🌐 Language search karo (C, Java, Python…)" autocomplete="off"
- oninput="filterLangs()" onfocus="filterLangs()" onkeydown="langKey(event)">
+<div class="idetabs" role="tablist" aria-label="IDE panels">
+<button data-idetab="files" data-act="ideTab" data-arg="files">📁 Files</button>
+<button data-idetab="code" class="sel" data-act="ideTab" data-arg="code">💻 Code</button>
+<button data-idetab="agent" data-act="ideTab" data-arg="agent">🤖 Agent</button>
+</div>
+<div class="ide" id="idegrid" data-mobile-tab="code">
+<aside class="filespanel"><h3>Files</h3><ul id="files"></ul>
+<button data-act="loadFiles">↻ Refresh</button>
+<button data-act="showNewFile">＋ New file</button>
+<button data-act="deleteFile">🗑️ Delete file</button></aside>
+<main class="codepanel"><div class="bar"><span id="curfile">main.py</span><span id="dirtydot" class="dirtydot" hidden title="Unsaved changes hain">● unsaved</span>
+<span class="langpick"><input id="langsearch" placeholder="🌐 Language search karo (C, Java, Python…)" autocomplete="off">
 <div id="langdrop" class="langdrop" hidden></div></span>
 <span id="curlang" class="curlang">Python</span>
-<button onclick="runFile()">▶ Run</button><button onclick="saveFile()">Save</button>
-<button onclick="checkpoint()">Checkpoint</button></div><textarea id="editor"></textarea>
-<div class="term"><input id="cmd" placeholder="terminal: ls / python3 --version / git status"><button onclick="runCmd()">Run</button>
+<button data-act="runFile">▶ Run</button><button id="previewbtn" data-act="togglePreview" hidden>👁️ Preview</button><button id="savebtn" data-act="saveFile">💾 Save</button>
+<button data-act="checkpoint">Checkpoint</button></div><textarea id="editor"></textarea>
+<div id="previewpanel" hidden><div class="bar"><b>👁️ Live Preview</b><span id="previewfile"></span>
+<button data-act="refreshPreview">↻ Refresh</button><button data-act="togglePreview">✕ Band karo</button></div>
+<iframe id="previewframe" sandbox="allow-scripts" title="Live preview"></iframe></div>
+<div class="term"><input id="cmd" placeholder="terminal: ls / python3 --version / git status"><button data-act="runCmd">Run</button>
 <pre id="termout"></pre></div></main>
-<aside class="agent"><h3>Agent Panel</h3><textarea id="taskprompt" placeholder="Task likho, jaise: main.py mein greeting improve karo"></textarea>
-<button id="runagentbtn" onclick="runAgent()">▶ 6-Agent Pipeline Chalao</button><div id="steps"></div>
-<h4>Patch Diff</h4><pre id="diff"></pre>
-<button id="approve" onclick="patchAction('approve')" disabled>✅ Approve Patch</button>
-<button id="reject" onclick="patchAction('reject')" disabled>❌ Reject</button>
-<button onclick="rollback()">↩️ Rollback</button><p id="agentmsg"></p></aside>
+<aside class="agent"><h3>Agent Panel</h3><p id="creditbalance" class="creditbalance" hidden></p><textarea id="taskprompt" placeholder="Task likho, jaise: ek browser game banana hai"></textarea>
+<button id="runagentbtn" data-act="runAgent">▶ 6-Agent Pipeline Chalao</button>
+<div class="toolrow">
+<button data-act="show" data-arg="templates">🧩 Templates</button>
+<button id="quizbtn" data-act="startQuiz">🎓 Viva Quiz</button>
+<button data-act="toggleErrorFix">🐞 Error Fix</button>
+</div>
+<div class="toolrow">
+<button id="livebtn" class="livebtn" data-act="createLive">🌐 Live karo</button>
+<button id="sharebtn" data-act="toggleShare">🔗 Share Link</button>
+<button id="zipbtn" data-act="downloadZip">⬇️ Zip (Pro)</button>
+<button id="reportbtn" data-act="toggleReport">📄 Report PDF (Pro)</button>
+</div>
+<div id="livebox" class="toolbox" hidden>
+<h4>🌐 Website Live — ek click mein live link</h4>
+<p class="muted">🌐 <b>Live karo</b> dabate hi tumhari website ka <b>live preview link</b> ban jata hai — jiske paas link hai, woh bina login poori website chala kar dekh sakta hai (multi-file website bhi poori chalegi). Ye alag hosting nahi hai, Druscodar par hi chalta hai. Link kabhi bhi band kar sakte ho, phir kisi ko kuch nahi dikhega.</p>
+<div id="liveresult"><p class="muted">Abhi link nahi bana — upar 🌐 Live karo dabao.</p></div>
+</div>
+<div id="sharebox" class="toolbox" hidden>
+<h4>🔗 Project share link — bina login khulega</h4>
+<p class="muted">Link kholne wale ko sirf share ki gayi file/project ka code, samjhais aur preview dikhega. Tumhara email, API key ya dusri files kabhi nahi. Link kabhi bhi band kar sakte ho.</p>
+<button data-act="createShare" data-arg="file">📄 Is file ka link banao</button>
+<button data-act="createShare" data-arg="project">📁 Poore project ka link banao</button>
+<div id="shareresult"></div>
+<h4 class="mt14">Mere share links</h4>
+<div id="sharelist"><p class="muted">La raha hoon…</p></div>
+</div>
+<div id="reportbox" class="toolbox" hidden>
+<h4>📄 Assignment Report PDF — college format</h4>
+<p class="muted">Title page, aim, flow, code, samjhais aur conclusion ke saath asal PDF banegi. Khaali chhoda to naam ki jagah khaali line aayegi, haath se bhar lena.</p>
+<label>Project ka naam</label>
+<input id="reporttitle" placeholder="jaise Calculator Project">
+<label>Student ka naam</label>
+<input id="reportstudent" placeholder="tumhara naam">
+<label>College / School</label>
+<input id="reportcollege" placeholder="college ka naam">
+<label>Subject (chaaho to)</label>
+<input id="reportsubject" placeholder="jaise Computer Science">
+<button id="reportdlbtn" data-act="downloadReport">⬇️ PDF download karo</button>
+<p id="reportmsg" role="status"></p>
+</div>
+<div id="quizbox" class="toolbox" hidden></div>
+<div id="errbox" class="toolbox" hidden>
+<h4>🐞 Error chipkao, fix pao</h4>
+<label>Error message</label>
+<textarea id="errtext" placeholder="Jaise: NameError: name 'scroe' is not defined"></textarea>
+<label>Code (chaaho to — khaali chhoda to khuli file ka code lagega)</label>
+<textarea id="errcode" placeholder="Error wala code yahan chipka sakte ho"></textarea>
+<button id="errfixbtn" data-act="runErrorFix">🔧 Wajah + Fix batao</button>
+<div id="errresult"></div>
+</div>
+<div id="pipeline" hidden></div>
+<div id="steps"></div>
+<h4>Patch Diff <small id="diffsummary"></small></h4>
+<div class="difflegend"><span class="md-add">+ jodi gayi line</span> <span class="md-del">− hati hui line</span></div>
+<div id="diff" class="diffbox"></div>
+<button id="approve" data-act="patchAction" data-arg="approve" disabled>✅ Approve Patch</button>
+<button id="reject" data-act="patchAction" data-arg="reject" disabled>❌ Reject</button>
+<button data-act="rollback">↩️ Rollback</button><p id="agentmsg" role="status"></p></aside>
 </div></section>
-<div id="newfiledlg" class="dlg" hidden><div class="dlgbox"><h3>New File</h3>
+
+<div id="newfiledlg" class="dlg" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-label="New File"><h3>New File</h3>
 <label>Language (search + dropdown)</label>
-<span class="langpick"><input id="nflangsearch" placeholder="Language search karo…" autocomplete="off"
- oninput="filterNfLangs()" onfocus="filterNfLangs()" onkeydown="nfLangKey(event)">
+<span class="langpick"><input id="nflangsearch" placeholder="Language search karo…" autocomplete="off">
 <div id="nflangdrop" class="langdrop" hidden></div></span>
 <label>File name (extension apne aap lagega)</label>
 <input id="nfname" placeholder="jaise main, app, index">
 <p id="nfpreview"></p>
-<label><input type="checkbox" id="nftemplate" checked style="width:auto"> Starter template daalo</label><br>
-<button onclick="createNewFile()">Create</button><button onclick="hideNewFile()">Cancel</button>
+<label><input type="checkbox" id="nftemplate" checked class="wauto"> Starter template daalo</label><br>
+<button data-act="createNewFile">Create</button><button data-act="hideNewFile">Cancel</button>
 </div></div>
+
+<div id="appdlg" class="dlg" hidden><div class="dlgbox" role="dialog" aria-modal="true" aria-labelledby="dlgtitle">
+<h3 id="dlgtitle"></h3>
+<p id="dlgbody"></p>
+<code id="dlgcode" hidden></code>
+<input id="dlginput" hidden autocomplete="off">
+<div class="dlgbtns">
+<button id="dlgcancel" class="ctaghost">Cancel</button>
+<button id="dlgok">OK</button>
+</div></div></div>
+
 <section id="setup" hidden>
 <h2>⚙️ Model Setup — 1 minute mein taiyaar</h2>
+<div id="cloudcard" class="card" hidden><h3>☁️ Website account (ek hi account har jagah)</h3>
+<p id="cloudcardnote"></p>
+<label>Website ka address</label>
+<input id="cloudurl" placeholder="https://...">
+<button data-act="saveCloudUrl">Address save karo</button>
+<p id="cloudmsg" role="status"></p></div>
 <p id="setupcurrent"></p>
-<div class="card"><h3>Step 1 — Laptop ke local models</h3>
+<div id="setuplocked" class="card" hidden></div>
+<div class="card setupform" id="freecard" hidden><h3>🎁 Raasta 1 — Druscodar Free API (bina key ke)</h3>
+<p id="freenote">Free plan par bina kuch lagaye code banao — roz 5 pipeline humari taraf se free.</p></div>
+<div class="card setupform" class="mt14"><h3>Raasta 2 — Laptop ke local models</h3>
 <p>Ollama / LM Studio / llama.cpp / Jan / GPT4All mein jo model download hai, yahan apne aap dikhega. Ek click mein select karo — API key nahi chahiye, free chalega.</p>
-<p><small>💡 Local model ke liye app laptop par local chalana recommended hai (<code>http://127.0.0.1:8765</code>) — hosted HTTPS site se Chrome local network rok sakta hai.</small></p>
-<button onclick="detectLocal()">🔍 Local models dhoondo</button>
+<p><small>💡 Local model ke liye app laptop par local chalana recommended hai (<code>http://127.0.0.1:8765</code>) — hosted HTTPS site se Chrome local network rok sakta hai. <a href="/download/DruscodarAI-Windows.zip" download>⬇️ Windows desktop version download karo (~11 MB)</a> — Python install nahi karna padega.</small></p>
+<p><small>📱 <b>Phone par ho?</b> Local model phone par nahi chalega — neeche wale hisse mein <b>Google Gemini</b> provider chuno, apni Gemini API key daalo, model select karke Save karo. Bas, poora app phone se chalega.</small></p>
+<button data-act="detectLocal">🔍 Local models dhoondo</button>
 <p id="localmsg"></p>
 <div id="localmodels"></div></div>
-<div class="card" style="margin-top:14px"><h3>Step 2 — Ya cloud API key se chalao</h3>
+<div class="card setupform" class="mt14"><h3>Raasta 3 — Ya apni cloud API key se chalao</h3>
 <p>Local model nahi hai? Provider chuno, API key daalo, model select karo. Koi bhi model chalega.</p>
 <label>Provider (search + dropdown)</label>
-<span class="langpick"><input id="provsearch" placeholder="Provider search karo (OpenAI, Groq, Gemini…)" autocomplete="off"
- oninput="filterProvs()" onfocus="filterProvs()" onkeydown="provKey(event)">
+<span class="langpick"><input id="provsearch" placeholder="Provider search karo (OpenAI, Groq, Gemini…)" autocomplete="off">
 <div id="provdrop" class="langdrop" hidden></div></span>
 <div id="baseurlrow" hidden><label>Base URL</label>
 <input id="baseurl" placeholder="https://your-endpoint/v1"></div>
-<label>API Key</label>
-<input id="apikey" type="password" placeholder="API key yahan daalo (save ke baad dikhegi nahi)">
-<button onclick="fetchCloudModels()">Model list lao</button>
+<label for="apikey">API Key</label>
+<span class="pwfield"><input id="apikey" type="password" placeholder="API key yahan daalo (save ke baad dikhegi nahi)" autocomplete="off"><button type="button" id="showapikey" class="eyebtn" aria-label="API key dikhao" aria-pressed="false" title="API key dikhao" data-act="toggleSecret" data-arg="apikey" data-arg2="API key"><svg class="eyeon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eyeoff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg></button></span>
+<button data-act="fetchCloudModels">Model list lao</button>
 <label>Model (search + dropdown, ya naam khud likho)</label>
-<span class="langpick"><input id="modelsearch" placeholder="Model search karo ya naam likho…" autocomplete="off"
- oninput="filterModels()" onfocus="filterModels()" onkeydown="modelKey(event)">
+<span class="langpick"><input id="modelsearch" placeholder="Model search karo ya naam likho…" autocomplete="off">
 <div id="modeldrop" class="langdrop" hidden></div></span>
 <p id="modelsel"></p>
-<button onclick="testSetup()">🧪 Test karo</button>
-<button onclick="saveSetup()">✅ Save karo</button>
-<button onclick="clearSetup()">Hatao (demo mode)</button>
+<button data-act="testSetup">🧪 Test karo</button>
+<button data-act="saveSetup">✅ Save karo</button>
+<button data-act="clearSetup">Hatao (demo mode)</button>
 <p id="setupmsg"></p></div>
 </section>
 <section id="themes" hidden>
 <h2>🎭 Mood ke hisaab se theme</h2>
 <p>Abhi ki theme: <b id="curtheme">Focus</b></p>
-<span class="langpick"><input id="themesearch" placeholder="Theme search karo (calm, hacker, sunset…)" autocomplete="off"
- oninput="filterThemes()" onfocus="filterThemes()" onkeydown="themeKey(event)">
+<span class="langpick"><input id="themesearch" placeholder="Theme search karo (calm, hacker, sunset…)" autocomplete="off">
 <div id="themedrop" class="langdrop" hidden></div></span>
-<label style="display:block;margin:12px 0"><input type="checkbox" id="autotheme" style="width:auto"
- onchange="toggleAutoTheme()"> ⏰ Time ke hisaab se theme apne aap badlo
+<label class="blockmy12"><input type="checkbox" id="autotheme" class="wauto"> ⏰ Time ke hisaab se theme apne aap badlo
  <small id="autosuggest"></small></label>
 <div id="themecards" class="themecards"></div>
 </section>
-<section id="pricing" hidden><h2>Pricing</h2><div id="plans" class="cards"></div></section>
-<section id="admin" hidden><h2>Admin Metrics</h2><button onclick="loadAdmin()">Load</button><pre id="metrics"></pre></section>
+<section id="templates" hidden>
+<h2>🧩 Project Templates — ek click mein project taiyaar</h2>
+<p class="herosub">Template chuno, project file ban jayegi, lesson samjhais milegi aur HTML wala preview mein khul jayega. <span id="tplnote"></span></p>
+<p id="tplmsg" role="status"></p>
+<div id="templategallery" class="tplgrid"></div>
+</section>
+<section id="pricing" hidden><h2>Pricing</h2>
+<label class="autorenew"><input type="checkbox" id="autorenew" class="wauto"> 🔄 Auto-renew — har mahine apne aap renew ho (kabhi bhi Account page se band kar sakte ho)</label><p>Kisi bhi plan block par click karo — uski saari details khul jayengi. <b>✅ API hum denge</b> wale plan mein key daalne ka jhanjhat nahi, credits mahine ke hote hain aur 30 din par renew hote hain. Apni-key wale plan saste hain kyunki model ka kharcha tumhara hota hai.</p><div id="plans" class="cards"></div></section>
+<section id="account" hidden><h2>👤 Mera Account</h2>
+<div id="accountinfo" class="card"></div>
+<div class="cards" class="mt14">
+<div class="card"><h3>🧾 Mere bill</h3><div id="myinvoices"><p class="muted">La raha hoon…</p></div></div>
+<div class="card"><h3>🔄 Auto-renew</h3><p id="substatus" class="muted">La raha hoon…</p>
+<button id="subcancelbtn" data-act="cancelSubscription" hidden>Auto-renew band karo</button></div>
+<div class="card"><h3>🔐 Password badlo</h3>
+<label>Purana password</label><input id="oldpw" type="password" autocomplete="current-password">
+<label>Naya password (10+ character, akshar + number)</label><input id="newpw" type="password" autocomplete="new-password">
+<button data-act="changePassword">Password badlo</button>
+<button data-act="logoutAll">Saare device se logout</button>
+<p id="pwmsg" role="status"></p></div>
+<div class="card"><h3>📦 Mera data</h3>
+<p class="muted">Apni files aur payment record ek file mein download karo, ya account poora mita do.</p>
+<button data-act="exportData">⬇️ Mera data download karo</button>
+<button class="dangerbtn" data-act="deleteAccount">🗑️ Account mita do</button>
+<p id="datamsg" role="status"></p></div>
+</div></section>
+<section id="admin" hidden><h2>🛡️ Admin Panel</h2>
+<button data-act="loadAdmin">↻ Refresh</button>
+<button data-act="downloadBackup">⬇️ Backup download karo</button>
+<p class="muted">Backup niyam: hafte mein ek baar backup download karke surakshit rakho (ismein password hash hai, API key nahi). Neon database ka apna point-in-time backup bhi rehta hai.</p>
+<div id="adminsummary" class="cards"></div>
+<h3>📊 Analytics (apne data se)</h3><div id="adminanalytics"></div>
+<h3>⚙️ Setup checklist — kya laga, kya bacha</h3><div id="adminsetup"></div>
+<h3>Users</h3><div id="adminusers"></div>
+<h3>Payment history</h3><div id="adminpayments"></div>
+<h3>🆘 Support tickets</h3><div id="admintickets"></div>
+<pre id="metrics" hidden></pre></section>
+<footer class="sitefooter">
+<p>Druscodar AI — code banao, teacher ki tarah samjho.</p>
+<p><a href="/about">About Druscodar AI</a> · <a href="/faq">FAQ</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy Policy</a> · <a href="/refund">Refund Policy</a> · <a href="/support">Support</a></p>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/mode/loadmode.min.js"></script>
 <script>CodeMirror.modeURL="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/%N/%N.min.js";</script>
-<script src="/app.js"></script></body></html>
+<script src="/app.js?v=20261227f"></script></body></html>

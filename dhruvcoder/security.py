@@ -1,17 +1,39 @@
-import hashlib, hmac, os, secrets, time, base64, struct, json
+import hashlib, hmac, os, secrets, time, base64, json
 from . import db
+_PBKDF2_ITERS=600_000
 def hash_password(pw):
     salt=secrets.token_bytes(16)
-    h=hashlib.pbkdf2_hmac('sha256',pw.encode(),salt,200_000)
-    return f"pbkdf2${salt.hex()}${h.hex()}"
+    h=hashlib.pbkdf2_hmac('sha256',pw.encode(),salt,_PBKDF2_ITERS)
+    return f"pbkdf2${_PBKDF2_ITERS}${salt.hex()}${h.hex()}"
 def verify_password(pw,stored):
     try:
-        _,salt,h=stored.split('$')
-        return hmac.compare_digest(hashlib.pbkdf2_hmac('sha256',pw.encode(),bytes.fromhex(salt),200_000).hex(),h)
+        parts=str(stored).split('$')
+        if len(parts)==4: _,iters,salt,h=parts; iters=int(iters)
+        else: _,salt,h=parts; iters=200_000  # purana format
+        if not (1_000<=iters<=2_000_000): return False
+        return hmac.compare_digest(hashlib.pbkdf2_hmac('sha256',pw.encode(),bytes.fromhex(salt),iters).hex(),h)
     except Exception: return False
+_COMMON_PW={"password123","password1234","1234567890","qwerty12345","admin12345",
+ "letmein123","welcome123","india12345","druscodar123","iloveyou123",
+ "abc1234567","1111111111","1231231231","passw0rd123"}
+def password_ok(pw):
+    if not (isinstance(pw,str) and 10<=len(pw)<=200
+            and any(c.isalpha() for c in pw) and any(c.isdigit() for c in pw)):
+        return False
+    low=pw.lower()
+    if low in _COMMON_PW: return False
+    if len(set(low))<5: return False  # aaaaaaaaa1 jaisa kamzor
+    return True
+def is_hosted():
+    # Hosted pehchan ek jagah: Vercel ya explicit flag. Kal ko code
+    # kisi aur hosted jagah chale to DRUSCODAR_HOSTED=1 lagana hai,
+    # warna terminal/SSRF chhoot khul sakti hai.
+    return bool(os.environ.get("VERCEL") or os.environ.get("DRUSCODAR_HOSTED")=="1")
 def _secret():
     env=os.environ.get("DHRUVCODER_SECRET") or os.environ.get("SESSION_SECRET")
     if env: return hashlib.sha256(env.encode()).digest()
+    if is_hosted():
+        raise RuntimeError("DHRUVCODER_SECRET env set karo (hosted deploy ke liye lazmi)")
     # Local dev fallback: stable file beside DB. Production/serverless MUST set
     # DHRUVCODER_SECRET env, warna har instance ka secret alag hoga.
     path=os.path.join(os.path.dirname(os.path.abspath(db.DB_PATH)),".secret")
@@ -22,7 +44,16 @@ def _secret():
         fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         os.write(fd,key.hex().encode()); os.close(fd); return key
     except Exception:
-        return hashlib.sha256(b"dhruvcoder-dev-only-secret").digest()
+        pass
+    if is_hosted():
+        # Hosted par env secret lazmi hai — jaana-pehchana fallback
+        # secret kabhi nahi (us se koi bhi admin token bana sakta tha).
+        raise RuntimeError("DHRUVCODER_SECRET env set karo (hosted deploy ke liye lazmi)")
+    # Local file na ban paye to is process ka random secret (known kabhi nahi)
+    global _ephemeral_secret
+    try: return _ephemeral_secret
+    except NameError:
+        _ephemeral_secret=secrets.token_bytes(32); return _ephemeral_secret
 def _b64(b): return base64.urlsafe_b64encode(b).decode().rstrip("=")
 def _unb64(s): return base64.urlsafe_b64decode(s+"="*((4-len(s)%4)%4))
 def new_session(user_id,user=None):
@@ -34,17 +65,14 @@ def new_session(user_id,user=None):
         except Exception: user=None
     user=user or {}
     now=int(time.time())
-    claims={"sub":user_id,"email":user.get("email",""),"plan":user.get("plan","free"),
-            "is_admin":int(user.get("is_admin") or 0),"iat":now,"exp":now+7*86400,
+    claims={"sub":user_id,"email":user.get("email",""),
+            "tv":int(user.get("token_version") or 0),"iat":now,"exp":now+7*86400,
             "jti":secrets.token_urlsafe(12)}
     payload=_b64(json.dumps(claims,separators=(",",":")).encode())
     sig=_b64(hmac.new(_secret(),payload.encode(),hashlib.sha256).digest())
     token=payload+"."+sig
-    try:
-        db.init_db()
-        db.execute("INSERT OR REPLACE INTO sessions(token_hash,user_id,expires_at) VALUES(?,?,?)",
-                   (hashlib.sha256(token.encode()).hexdigest(),user_id,claims["exp"]))
-    except Exception: pass
+    # Stateless token hai: sessions row likhna har login par ek extra DB
+    # write tha, koi kaam ka nahi (revoke revoked_tokens se hota hai).
     return token
 def verify_token(token):
     try:
@@ -59,8 +87,14 @@ def revoke_token(token):
     claims=verify_token(token)
     try:
         db.init_db()
-        if claims: db.execute("INSERT OR IGNORE INTO revoked_tokens(jti,expires_at) VALUES(?,?)",
-                              (claims.get("jti",""),claims.get("exp",0)))
+        if claims:
+            db.execute("INSERT OR IGNORE INTO revoked_tokens(jti,expires_at) VALUES(?,?)",
+                       (claims.get("jti",""),claims.get("exp",0)))
+            # Logout = us account ke saare purane token band (chori hua
+            # token bhi). token_version badhte hi purane claims fail.
+            if claims.get("email"):
+                db.execute("UPDATE users SET token_version=COALESCE(token_version,0)+1 WHERE email=?",
+                           (claims["email"],))
         db.execute("DELETE FROM sessions WHERE token_hash=?",
                    (hashlib.sha256(token.encode()).hexdigest(),))
     except Exception: pass
@@ -68,25 +102,21 @@ def user_for_token(token):
     if not token: return None
     claims=verify_token(token)
     if claims:
+        # Claims par bharosa kabhi nahi: user DB mein hona chahiye,
+        # plan/admin DB se aayenge, logout (jti/token_version) check hoga.
+        # DB wipe/delete ke baad token se user dobara zinda nahi hoga.
         try:
-            db.init_db()
+            if not claims.get("email"): return None
             if db.one("SELECT jti FROM revoked_tokens WHERE jti=?",(claims.get("jti",""),)):
                 return None
-            row=db.one("SELECT * FROM users WHERE email=?",(claims.get("email",""),)) if claims.get("email") else None
-            if row: return row
-            # Cold-start / naya instance: DB khaali hai lekin token signed hai.
-            # User stub banao taaki API "login required" na bole; password login
-            # ke liye persistent DB chahiye (README dekho).
-            if claims.get("email"):
-                uid=db.execute("INSERT INTO users(email,password_hash,plan,is_admin) VALUES(?,?,?,?)",
-                               (claims["email"],"!stateless-token-only",claims.get("plan","free"),
-                                int(claims.get("is_admin") or 0)))
-                return db.one("SELECT * FROM users WHERE id=?",(uid,))
+            row=db.one("SELECT id,email,plan,is_admin,plan_expires_at,token_version,email_verified "
+                       "FROM users WHERE email=?",(claims["email"],))
+            if not row: return None
+            if int(row.get("token_version") or 0)!=int(claims.get("tv") or 0):
+                return None
+            return row
         except Exception:
-            return {"id":claims.get("sub"),"email":claims.get("email",""),
-                    "plan":claims.get("plan","free"),"is_admin":claims.get("is_admin",0),
-                    "totp_secret":None,"totp_pending":None}
-        return None
+            return None
     if "." in token: return None  # signed format hai, signature fail = reject
     # Legacy opaque session token fallback
     try:
@@ -94,21 +124,46 @@ def user_for_token(token):
                       (hashlib.sha256(token.encode()).hexdigest(),time.time()))
     except Exception: return None
 def rate_limit(key,limit=10,window=300):
-    now=time.time(); row=db.one("SELECT * FROM rate_limits WHERE key=?",(key,))
-    if not row or now-row['window_start']>window:
-        db.execute("INSERT OR REPLACE INTO rate_limits(key,count,window_start) VALUES(?,1,?)",(key,now)); return True
-    if row['count']>=limit: return False
-    db.execute("UPDATE rate_limits SET count=count+1 WHERE key=?",(key,)); return True
-def totp_secret(): return base64.b32encode(secrets.token_bytes(20)).decode().rstrip('=')
-def totp_code(secret,at=None):
-    at=int(at or time.time())//30
-    key=base64.b32decode(secret+'='*((8-len(secret)%8)%8))
-    msg=struct.pack('>Q',at); h=hmac.new(key,msg,hashlib.sha1).digest()
-    o=h[-1]&15; code=struct.unpack('>I',h[o:o+4])[0]&0x7fffffff
-    return f"{code%1000000:06d}"
-def verify_totp(secret,code):
-    return any(hmac.compare_digest(totp_code(secret,time.time()+d*30),str(code)) for d in (-1,0,1))
+    """Ek hi atomic upsert (pehle SELECT+UPDATE = 2 DB calls the, aur
+    race bhi thi). Window expire ho to count reset, warna +1."""
+    now=time.time()
+    if secrets.randbelow(100)==0:  # purani keys saaf, table phule nahi
+        try: db.execute("DELETE FROM rate_limits WHERE window_start<?",(now-86400,))
+        except Exception: pass
+    rows=db.execute_many([(
+        "INSERT INTO rate_limits(key,count,window_start) VALUES(?,1,?) "
+        "ON CONFLICT(key) DO UPDATE SET "
+        "count=CASE WHEN ?-rate_limits.window_start>? THEN 1 ELSE rate_limits.count+1 END,"
+        "window_start=CASE WHEN ?-rate_limits.window_start>? THEN ? ELSE rate_limits.window_start END "
+        "RETURNING count",(key,now,now,window,now,window,now))])[0]
+    return bool(rows) and rows[0]["count"]<=limit
+def _ist_day_key():
+    import datetime
+    ist=datetime.timezone(datetime.timedelta(hours=5,minutes=30))
+    return datetime.datetime.now(ist).strftime("%Y-%m-%d")
+def reserve_daily(user_id,action,limit,seed_count=0):
+    """Roz ka cap atomic reservation se: parallel request bhi limit
+    se zyada nahi ja sakti. seed_count aaj ke purane (counter se pehle
+    ke) istemal ke liye hai, sirf pehli baar row bante waqt lagta hai.
+    Safal ho to aaj ka kul count, warna None."""
+    day=_ist_day_key()
+    db.execute("INSERT OR IGNORE INTO daily_usage(user_id,action,day_key,count) VALUES(?,?,?,?)",
+               (user_id,action,day,int(seed_count or 0)))
+    rows=db.execute_returning(
+        "INSERT INTO daily_usage(user_id,action,day_key,count) VALUES(?,?,?,1) "
+        "ON CONFLICT(user_id,action,day_key) DO UPDATE SET count=daily_usage.count+1 "
+        "WHERE daily_usage.count+1<=? RETURNING count",
+        (user_id,action,day,int(limit)))
+    return int(rows[0]["count"]) if rows else None
+def release_daily(user_id,action):
+    """Reservation wapas (kaam hua hi nahi to quota na kate)."""
+    try:
+        db.execute("UPDATE daily_usage SET count=CASE WHEN count>0 THEN count-1 ELSE 0 END "
+                   "WHERE user_id=? AND action=? AND day_key=?",
+                   (user_id,action,_ist_day_key()))
+    except Exception: pass
 def safe_join(root,rel):
-    root=os.path.abspath(root); path=os.path.abspath(os.path.join(root,rel or '.'))
+    root=os.path.realpath(root)
+    path=os.path.realpath(os.path.join(root,rel or '.'))
     if path!=root and not path.startswith(root+os.sep): raise ValueError("path traversal blocked")
     return path

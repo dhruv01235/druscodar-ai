@@ -8,9 +8,8 @@ class TestSecurity(unittest.TestCase):
     def test_hash_roundtrip(self): self.assertTrue(security.verify_password("secret123",security.hash_password("secret123")))
     def test_hash_wrong(self): self.assertFalse(security.verify_password("wrong",security.hash_password("secret123")))
     def test_hash_salted(self): self.assertNotEqual(security.hash_password("x1234567"),security.hash_password("x1234567"))
-    def test_totp(self):
-        s=security.totp_secret(); self.assertTrue(security.verify_totp(s,security.totp_code(s)))
-    def test_totp_wrong(self): self.assertFalse(security.verify_totp(security.totp_secret(),"000000") and False)
+    def test_no_mfa(self):  # Dhruv ka order: MFA hata diya, login sirf email/password
+        self.assertFalse(hasattr(security,"verify_totp"))
     def test_safe_join_ok(self): self.assertTrue(security.safe_join("/tmp/a","b.txt").endswith("b.txt"))
     def test_safe_join_traversal(self):
         with self.assertRaises(ValueError): security.safe_join("/tmp/a","../etc/passwd")
@@ -68,7 +67,7 @@ class TestAgents(unittest.TestCase):
     def test_orchestrate_steps(self):
         uid=db.execute("INSERT INTO users(email,password_hash) VALUES('o@b.c','x')")
         r=agents.orchestrate(uid,"greeting improve karo")
-        self.assertEqual(len(r["steps"]),6); self.assertEqual(r["patch"]["status"],"pending")
+        self.assertEqual(len(r["steps"]),7); self.assertEqual(r["patch"]["status"],"pending")
     def test_patch_diff(self):
         uid=db.execute("INSERT INTO users(email,password_hash) VALUES('p@b.c','x')")
         p=agents.propose_patch(uid,"add comment"); self.assertIn("Druscodar AI",p["diff"])
@@ -85,8 +84,13 @@ class TestAgents(unittest.TestCase):
         p=agents.propose_patch(uid,"double"); agents.apply_patch(uid,p["id"])
         with self.assertRaises(ValueError): agents.apply_patch(uid,p["id"])
 class TestBillingModels(unittest.TestCase):
-    def test_plans(self): self.assertEqual(set(billing.PLANS),{"free","pro","team"})
-    def test_plan_prices(self): self.assertEqual(billing.PLANS["pro"]["price_inr"],499)
+    def test_plans(self): self.assertEqual(set(billing.PLANS),{"free","standard","pro","team","pro_byo","team_byo"})
+    def test_plan_prices(self):
+        self.assertEqual(billing.PLANS["standard"]["price_inr"],149)
+        self.assertEqual(billing.PLANS["pro"]["price_inr"],399)
+        self.assertEqual(billing.PLANS["team"]["price_inr"],1199)
+        self.assertEqual(billing.PLANS["pro_byo"]["price_inr"],99)
+        self.assertEqual(billing.PLANS["team_byo"]["price_inr"],399)
     def test_checkout_demo(self):
         # Security fix ke baad: bina payment Pro activate nahi hota
         uid=db.execute("INSERT INTO users(email,password_hash) VALUES('b@b.c','x')")

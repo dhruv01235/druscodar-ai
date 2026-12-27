@@ -1,0 +1,47 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support — madad — Druscodar AI</title>
+<meta name="description" content="Druscodar AI support: aam sawaal-jawaab aur madad ke liye sawaal bhejo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://druscodar-ai.vercel.app/support">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Druscodar AI">
+<meta property="og:url" content="https://druscodar-ai.vercel.app/support">
+<meta property="og:title" content="Support — Druscodar AI">
+<meta property="og:description" content="Druscodar AI support: aam sawaal-jawaab aur madad ke liye sawaal bhejo.">
+<meta property="og:image" content="https://druscodar-ai.vercel.app/logo-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Support — Druscodar AI">
+<meta name="twitter:description" content="Druscodar AI support: aam sawaal-jawaab aur madad ke liye sawaal bhejo.">
+<meta name="twitter:image" content="https://druscodar-ai.vercel.app/logo-512.png">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css?v=20261227c"></head>
+<body><header><a class="brand" href="/"><img class="brandlogo" src="/logo-64.png" alt="Druscodar AI logo" width="34" height="34"> Druscodar AI</a>
+<nav class="mainnav"><a class="navbtn" href="/">Home</a><a class="navbtn" href="/support">Support</a></nav></header>
+<section class="docwrap"><h1>Support — madad</h1><p class="muted">Aakhri badlaav: 27 December 2026</p>
+
+<p id="supintro">Sawaal hai? Pehle neeche ke jawab dekho, fir bhi atko to form se likho.</p>
+<h2>Aam sawaal</h2>
+<p id="suppw"><b>Password bhool gaya?</b> Home page par Login ke neeche "Password bhool gaye?" dabao.</p>
+<p><b>Payment kata, plan nahi mila?</b> Thodi der ruko, webhook se apne aap activate hota hai. Fir bhi na ho to neeche form mein email aur tareekh likho.</p>
+<p><b>Bill chahiye?</b> Login karke Account page mein "Mere bill" se PDF download karo.</p>
+<p><b>Auto-renew band karna hai?</b> Account page mein "Auto-renew band karo" dabao.</p>
+<p><b>Desktop app login nahi ho raha?</b> Wahi email-password chalega jo website par hai. Local model (Ollama) ke liye desktop version hi use karo.</p>
+<h2>Sawaal bhejo</h2>
+<div class="card card560">
+<label>Tumhara email</label><input id="supemail" type="email" placeholder="tumhara@email.com">
+<label>Vishay</label><input id="supsubject" placeholder="jaise Payment kata, plan nahi mila">
+<label>Sawaal</label><textarea id="supmsg" rows="5" placeholder="Apni dikkat saaf likho"></textarea>
+<button id="sendticket">Bhejo</button><p id="supout" role="status"></p></div>
+<script>
+fetch('/api/cloud/config').then(r=>r.json()).then(d=>{
+ const intro=document.getElementById('supintro'),pw=document.getElementById('suppw');
+ if(d.mail_configured){intro.textContent='Sawaal hai? Pehle neeche ke jawab dekho, fir bhi atko to form se likho — jawab tumhare email par aayega.';
+  pw.innerHTML='<b>Password bhool gaya?</b> Home page par Login ke neeche "Password bhool gaye?" dabao, reset link email par aayega.'}
+ else{intro.textContent='Sawaal hai? Pehle neeche ke jawab dekho, fir bhi atko to form se likho — sawaal admin ke paas pahunchega. Email bhejna abhi setup ho raha hai, isliye jawab email par nahi aayega; ticket number sambhal kar rakho.';
+  pw.innerHTML='<b>Password bhool gaya?</b> Email bhejna abhi setup ho raha hai, isliye reset link email par nahi aayega. Neeche form mein apna account email likhkar "Password reset" bhejo — admin reset link bana dega.'}
+}).catch(()=>{});
+async function sendTicket(){const out=document.getElementById('supout');out.textContent='Bhej raha hoon…';
+try{const m=document.cookie.match(/(?:^|; )dc_csrf=([^;]*)/);
+const r=await fetch('/api/support/ticket',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',...(m?{'X-Druscodar-CSRF':decodeURIComponent(m[1])}:{})},
+body:JSON.stringify({email:document.getElementById('supemail').value,subject:document.getElementById('supsubject').value,message:document.getElementById('supmsg').value})});
+const d=await r.json();out.textContent=d.note||d.error||'Ho gaya'}catch(e){out.textContent='Bhej nahi paya — internet check karke dobara try karo'}}
+</script><p class="mt30"><a href="/about">About Druscodar AI</a> · <a href="/faq">FAQ</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy Policy</a> · <a href="/refund">Refund Policy</a> · <a href="/support">Support</a></p>
+</section></body></html>

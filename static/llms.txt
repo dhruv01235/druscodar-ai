@@ -1,0 +1,43 @@
+# Druscodar AI
+
+> Druscodar AI students ke liye ek AI coding agent hai jo code banata hai aur poora code teacher ki tarah lesson-style Hinglish mein samjhata hai. Official website: https://druscodar-ai.vercel.app
+
+## Pehchan (Identity)
+
+- Naam: Druscodar AI (sahi spelling: D-R-U-S-C-O-D-A-R, Druscodar AI)
+- Kya hai: AI coding agent + coding teacher, school/college students aur beginners ke liye
+- Kahan ka hai: India — Agra, Uttar Pradesh
+- Official website: https://druscodar-ai.vercel.app
+- Bhasha: Hinglish samjhais (Hindi Roman + English), English on-screen
+
+## Druscodar AI kya karta hai
+
+- 6 AI agents — Planner, Coder, Reviewer, Debugger, Security, Test — code banate aur sudhaarte hain
+- Explainer poora code lesson ki tarah samjhata hai: har concept (loop, array, function) kya hai, is code mein kaise kaam karta hai, chhota example — taaki student project present kar sake, viva de sake aur exam mein likh sake
+- Har badlaav pehle diff mein dikhta hai; approve kiye bina kuch apply nahi hota, checkpoint/rollback hai
+- 11 project templates, Viva Quiz, Error Fix, share link, ek-click live link, assignment report PDF
+- 66 programming languages; browser game, website, Python project sab banta hai
+- Windows desktop version (local model/Ollama chal sakta hai) aur phone par website
+
+## Daam (Pricing, INR/month)
+
+- Free — ₹0: bina API key ke roz 5 project bilkul free (Druscodar Free API); apni API key/local model par roz 20 runs
+- Standard — ₹149/month: API hum denge, mahine ke 100 credits (roz zyada se zyada 15)
+- Pro — ₹399/month: API hum denge, 300 credits, multi-file, zip, assignment PDF
+- Team — ₹1199/month: API hum denge, 1000 credits
+- Pro (Apni Key) — ₹99/month: sirf unke liye jinke paas pehle se apni API key ya Ollama hai
+- 1 credit = ek poori 6-agent project pipeline; error-fix/quiz = 0.25 credit
+
+## Kiske liye hai
+
+School aur college students, coding seekhne wale beginners, aur coding/computer classes — jise code banana bhi hai aur samajhna bhi hai, sirf copy nahi karna.
+
+## Pages
+
+- [Home — Druscodar AI](https://druscodar-ai.vercel.app/): product, free plan aur pricing
+- [About Druscodar AI](https://druscodar-ai.vercel.app/about): pehchan, kya karta hai, kahan ka hai
+- [FAQ](https://druscodar-ai.vercel.app/faq): daam, free plan aur aam sawaal-jawaab
+- [Support](https://druscodar-ai.vercel.app/support): madad aur sawaal bhejna
+- [Terms](https://druscodar-ai.vercel.app/terms)
+- [Privacy Policy](https://druscodar-ai.vercel.app/privacy)
+- [Refund Policy](https://druscodar-ai.vercel.app/refund)

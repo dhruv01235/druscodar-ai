@@ -9,9 +9,29 @@ def route(task="code"):
     if a["anthropic"]: return "anthropic"
     if a["ollama"]: return "ollama"
     return "demo"
-def complete(prompt,task="code",user_id=None):
-    # Setup wizard mein chuna model sabse pehle
-    if user_id:
+def complete(prompt,task="code",user_id=None,settings="fetch"):
+    # Setup wizard mein chuna model sabse pehle. settings pehle se laaya
+    # gaya ho to dobara DB query nahi (6 agents = 6 queries bachti hain);
+    # settings=False matlab user ke paas saved settings nahi hain.
+    if user_id and settings!="fetch" and settings and settings.get("provider")=="druscodar-cloud":
+        # Desktop paid plan: model website par chalta hai, credit wahi
+        # kata hai, server key yahan kabhi nahi aati.
+        from . import cloud
+        return cloud.complete(user_id,settings.get("charge_id"),task,prompt,timeout=55)
+    if user_id and settings!="fetch" and settings:
+        try:
+            from . import credits, providers
+            # Humari key ho to agent ke hisaab se Flash/Flash-Lite + cap;
+            # apni key wale settings jyon ke tyon.
+            settings=credits.settings_for_agent(settings,task)
+            if settings.get("_hosted_credit") or settings.get("_free_api"):
+                # Input seema: bada prompt kharcha na badhaye
+                prompt=prompt[:credits.INPUT_CHAR_CAP]
+            return providers.complete_with(settings,prompt,timeout=25),settings["provider"]+":"+settings["model"]
+        except Exception as e:
+            from .providers import _friendly_error
+            return f"[model error] {_friendly_error(e)}","demo"
+    if user_id and settings=="fetch":
         try:
             from . import providers
             settings=providers._settings_with_key(user_id)
@@ -20,6 +40,11 @@ def complete(prompt,task="code",user_id=None):
         except Exception as e:
             from .providers import _friendly_error
             return f"[model error] {_friendly_error(e)}","demo"
+    from . import security
+    if user_id and security.is_hosted():
+        # Hosted par server env key se muft model nahi chalega —
+        # credit/free-quota katauti ke bina koi raasta nahi.
+        return None,"demo"
     provider=route(task)
     try:
         if provider=="openai":
@@ -38,5 +63,5 @@ def complete(prompt,task="code",user_id=None):
                 headers={"Content-Type":"application/json"})
             d=json.load(urllib.request.urlopen(req,timeout=60)); return d["response"],provider
     except Exception as e:
-        return f"[provider error, demo fallback] {e}","demo"
+        return "[provider error, demo fallback] model se jawab nahi aaya","demo"
     return None,"demo"

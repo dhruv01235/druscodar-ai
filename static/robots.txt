@@ -1,0 +1,56 @@
+# Druscodar AI — https://druscodar-ai.vercel.app
+# Search engine aur AI search (GEO) dono ke liye khula hai.
+# Sirf API aur private share link band hain.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+# AI search / answer engine crawlers — GEO ke liye saaf ijazat
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /s/
+
+Sitemap: https://druscodar-ai.vercel.app/sitemap.xml

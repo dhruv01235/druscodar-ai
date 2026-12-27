@@ -15,6 +15,10 @@ section{position:relative;z-index:1;padding:30px 24px;max-width:1240px;margin:au
 h1{font-size:clamp(28px,4.5vw,46px);letter-spacing:-.03em;line-height:1.12;margin:.2em 0 .4em;background:linear-gradient(92deg,var(--text) 30%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{letter-spacing:-.02em}h3{letter-spacing:-.01em}
 .cards{display:flex;gap:16px;flex-wrap:wrap}
+#plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#plans .card{min-width:0}
+@media(max-width:900px){#plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#plans{grid-template-columns:minmax(0,1fr)}}
 .card{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px;border-radius:var(--radius);flex:1;min-width:220px;border:1px solid var(--border);box-shadow:0 12px 36px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
 .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent2) 55%,var(--border));box-shadow:0 18px 44px -14px var(--glow)}
 input,textarea{background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:11px;padding:10px 12px;margin:4px;width:90%;font:inherit}
@@ -54,3 +58,366 @@ body.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .localcard.sel{border-color:var(--accent2);outline:2px solid var(--accent2)}
 #localmsg,#modelsel{font-weight:600}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+/* Code samjhais (explainer) card */
+#steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+#steps .card{padding:14px 16px;min-width:0}
+#steps .card p{margin:6px 0}
+#steps .explain{border-color:color-mix(in srgb,var(--accent2) 55%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.exphead{margin:14px 0 6px;font-size:15px;color:var(--accent2)}
+.exphead:first-of-type{margin-top:8px}
+.explist{margin:4px 0 8px;padding-left:18px}
+.explist li{cursor:default;list-style:disc;padding:3px 0;line-height:1.55}
+.explist li:hover{background:none}
+/* Lesson cards: class ke notes jaisa attractive design — rang-birange
+   lesson, concept chip/badge, example board par highlighted box jaisa.
+   Rang theme variables se aate hain, isliye har mood theme mein theek. */
+#steps .explain{line-height:1.65}
+#steps .explain strong{color:var(--accent2)}
+#steps details.lesson{border:1px solid var(--border);border-left:5px solid var(--accent2);border-radius:14px;padding:12px 16px;margin:12px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),color-mix(in srgb,var(--surface) 82%,transparent));box-shadow:0 8px 24px -14px var(--glow)}
+#steps details.lesson:nth-of-type(2){border-left-color:#f59e0b}
+#steps details.lesson:nth-of-type(3){border-left-color:#22c55e}
+#steps details.lesson:nth-of-type(4){border-left-color:#38bdf8}
+#steps details.lesson:nth-of-type(5){border-left-color:#f472b6}
+#steps details.lesson:nth-of-type(6){border-left-color:#a78bfa}
+#steps details.lesson>summary.exphead{cursor:pointer;margin:2px 0;font-size:16px;font-weight:800;letter-spacing:-.01em;list-style:none}
+#steps details.lesson>summary.exphead::-webkit-details-marker{display:none}
+#steps details.lesson>summary.exphead::after{content:" ▸ kholo";color:var(--muted);font-weight:500;font-size:12px}
+#steps details.lesson[open]>summary.exphead::after{content:" ▾ band karo"}
+#steps details.lesson .explist{margin:8px 0}
+#steps details.lesson .explist li{margin:5px 0}
+.topichead{display:inline-block;margin:16px 0 6px;padding:5px 14px;font-size:14px;font-weight:800;color:var(--on-accent);background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--accent2)));border-radius:99px;box-shadow:0 6px 16px -8px var(--glow)}
+.topichead strong{color:var(--on-accent)}
+.explist li.conceptline{list-style:none;margin-left:-14px;padding-left:12px;border-left:3px solid color-mix(in srgb,var(--accent2) 45%,transparent)}
+.explist li.example{list-style:none;margin:8px 0 12px -14px;padding:10px 14px;border:1.5px dashed color-mix(in srgb,#f59e0b 65%,var(--border));border-radius:12px;background:color-mix(in srgb,#f59e0b 12%,var(--surface))}
+#steps code{background:var(--pre-bg);border:1px solid var(--border);border-radius:6px;padding:0 5px;font-size:.92em}
+
+/* IDE layout balance (Dhruv, 26 Dec): pehle right agent panel 350px ki
+   patli patti thi, samjhais lambi hone se poora page usi ke barabar
+   lamba ho jata tha aur beech wale editor/preview ke neeche khaali
+   jagah bachti thi. Ab IDE poori screen bharta hai: teeno panel ek hi
+   height ke, har panel apne andar scroll karta hai, editor/preview
+   bachi hui jagah bhar lete hain — koi hissa khaali nahi dikhta. */
+#ide{max-width:none;padding:14px 16px}
+.ide{grid-template-columns:220px minmax(0,1.08fr) minmax(440px,.95fr);
+ height:calc(100dvh - 92px);min-height:540px;align-items:stretch}
+.ide>aside,.ide>main{min-height:0;min-width:0}
+.ide>aside{overflow-y:auto;overscroll-behavior:contain}
+.ide>main{display:flex;flex-direction:column;overflow:hidden}
+.ide main .bar{flex:0 0 auto}
+.CodeMirror{flex:1 1 auto;min-height:170px;height:auto}
+#previewpanel{display:flex;flex-direction:column;flex:1 1 48%;min-height:250px;margin-top:10px}
+#previewpanel[hidden]{display:none}
+#previewframe{flex:1 1 auto;width:100%;height:auto;min-height:0;border:1px solid var(--border);border-radius:10px;background:#fff}
+.term{flex:0 0 auto;margin-top:10px}
+.term pre{max-height:104px;margin:6px 0 0}
+.agent textarea{min-height:82px;resize:vertical}
+.agent #diff{max-height:220px}
+.agent #diff:empty::after{content:"Patch aane par diff yahan dikhega";color:var(--muted);font-family:inherit}
+#files:empty::after{content:"Koi file nahi — New file se banao";color:var(--muted);font-size:13px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+/* Beech wali screen: agent panel neeche poori chaudai mein, taaki
+   samjhais patli patti na bane */
+@media(max-width:1180px){
+ .ide{grid-template-columns:200px minmax(0,1fr);height:auto;min-height:0}
+ .ide>main{min-height:68dvh}
+ .ide>aside.agent{grid-column:1/-1;overflow:visible}
+ .ide>aside:first-child{max-height:68dvh}
+}
+/* Mobile: sab upar-neeche, har panel poori chaudai */
+@media(max-width:800px){
+ .ide{grid-template-columns:minmax(0,1fr)}
+ .ide>main{min-height:560px}
+ .ide>aside:first-child{max-height:240px}
+ .langpick input{width:min(250px,72vw)}
+ button{padding:9px 14px}
+}
+
+/* ===== Stage 1 UI sudhaar (26 Dec) ===== */
+/* Header: saaf nav + settings menu */
+.brand{font-size:19px;font-weight:800;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;gap:9px;
+ background:linear-gradient(90deg,var(--text),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brandlogo{width:34px;height:34px;border-radius:9px;flex:none}
+.mainnav{margin-left:18px;display:flex;gap:2px;flex-wrap:wrap}
+.mainnav button{background:transparent;border:1px solid transparent;box-shadow:none;color:var(--muted)}
+.mainnav button:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 16%,transparent);transform:none}
+.mainnav button.sel{color:var(--text);background:color-mix(in srgb,var(--accent) 26%,transparent);border-color:var(--border)}
+.headright{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#who{background:color-mix(in srgb,var(--accent) 16%,var(--card));border:1px solid var(--border);
+ padding:5px 11px;border-radius:99px;font-size:13px;color:var(--muted)}
+#who:empty{display:none}
+.menuwrap{position:relative;display:inline-block}
+.settingsmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:80;min-width:210px;
+ background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(16px);
+ border:1px solid var(--border);border-radius:14px;padding:6px;box-shadow:0 22px 50px rgba(0,0,0,.55);
+ display:flex;flex-direction:column}
+.settingsmenu[hidden]{display:none}
+.settingsmenu button{background:transparent;border:none;box-shadow:none;color:var(--text);
+ text-align:left;margin:0;padding:10px 12px;border-radius:9px}
+.settingsmenu button:hover{background:color-mix(in srgb,var(--accent) 24%,transparent);transform:none}
+/* Landing hero + CSS mock IDE jhalak (koi bahari image nahi) */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center;margin:18px 0 30px}
+.herotag{display:inline-block;margin:0;padding:5px 13px;border-radius:99px;font-size:13px;font-weight:700;
+ color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 50%,var(--border));
+ background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.herosub{font-size:17px;color:var(--muted);max-width:56ch}
+.herosub b{color:var(--text)}
+.herocta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.ctabig{font-size:16px;padding:12px 22px;border-radius:13px}
+.ctaghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+.ctaghost:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.heronote{color:var(--muted);font-size:14px}
+.mock{background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--border);
+ border-radius:18px;box-shadow:0 30px 70px -24px var(--glow);overflow:hidden}
+.mockbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);
+ color:var(--muted);font-size:13px}
+.mockbar i{width:11px;height:11px;border-radius:50%;display:block}
+.mockbar i:nth-child(1){background:#f87171}.mockbar i:nth-child(2){background:#fbbf24}.mockbar i:nth-child(3){background:#34d399}
+.mockbar span{margin-left:8px}
+.mockbody{display:grid;grid-template-columns:118px minmax(0,1.15fr) minmax(0,1fr);min-height:300px}
+.mockfiles,.mockcode,.mockagent{padding:13px;font-size:13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.mockfiles{border-right:1px solid var(--border);color:var(--muted)}
+.mockfiles b,.mockagent b{color:var(--text)}
+.mockindent{padding-left:16px}
+.mockcode{border-right:1px solid var(--border)}
+.mc-file{font-weight:700}
+.mockcode code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;white-space:pre-wrap}
+.tk-k{color:#c792ea}.tk-n{color:#f78c6c}.tk-f{color:#82aaff}.tk-c{color:var(--muted)}
+.mockdiff{display:flex;flex-direction:column;gap:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.md-add{background:rgba(34,197,94,.16);color:#4ade80;padding:2px 8px;border-radius:6px}
+.md-del{background:rgba(239,68,68,.15);color:#f87171;padding:2px 8px;border-radius:6px}
+.mockstage{padding:5px 9px;border-radius:8px;border:1px solid var(--border);color:var(--muted)}
+.mockstage.done{color:#4ade80;border-color:rgba(34,197,94,.45)}
+.mockstage.run{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 55%,var(--border))}
+.mocklesson{border:1px solid var(--border);border-left:5px solid var(--accent2);border-radius:12px;
+ padding:10px 12px;line-height:1.55;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),transparent)}
+.mockcap{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+/* Login/Register saaf form */
+.auth{margin:30px auto 10px}
+.authtabs{display:flex;gap:6px;background:var(--input-bg);border:1px solid var(--border);
+ border-radius:13px;padding:5px;margin-bottom:14px}
+.authtab{flex:1;background:transparent;border:none;box-shadow:none;color:var(--muted);margin:0}
+.authtab.sel{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--on-accent)}
+.auth label{display:block;margin:12px 0 2px;font-size:14px;font-weight:600}
+.auth label small{color:var(--muted);font-weight:400}
+.auth input{width:100%;margin:4px 0}
+#authsubmit{width:100%;margin:16px 0 4px}
+#authmsg{min-height:22px;font-weight:600}
+/* App dialog */
+#dlgbody{white-space:pre-wrap;line-height:1.6;color:var(--muted)}
+#dlgcode{display:block;background:var(--pre-bg);border:1px dashed color-mix(in srgb,#f59e0b 60%,var(--border));
+ border-radius:11px;padding:12px;margin:10px 0;font-size:16px;letter-spacing:1px;word-break:break-all;user-select:all}
+#dlgcode[hidden]{display:none}
+#dlginput{width:100%;margin:8px 0;font-size:17px;text-align:center;letter-spacing:3px}
+.dlgbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dangerbtn{background:linear-gradient(135deg,#dc2626,#b91c1c);border-color:rgba(248,113,113,.6)}
+/* File tree + unsaved ishara */
+#files{margin:6px 0;padding-left:0}
+#files li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#files .subfiles{padding-left:0;margin:0}
+#files .folder{font-weight:600}
+#files .curfileitem{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--text);font-weight:700}
+#files .emptyfolder{color:var(--muted);font-size:13px;cursor:default}
+.dirtydot{color:#f59e0b;font-weight:800;font-size:12px}
+#dirtydot{background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.55);
+ padding:3px 9px;border-radius:99px}
+button.dirtybtn{outline:2px solid #f59e0b;outline-offset:1px}
+/* Pipeline progress ticks */
+#pipeline{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:12px;
+ background:color-mix(in srgb,var(--surface) 80%,transparent)}
+#pipeline[hidden]{display:none}
+.pipetitle{font-weight:700;margin-bottom:8px}
+.pipetitle small{color:var(--muted);font-weight:400}
+.pipestage{padding:5px 8px;border-radius:9px;color:var(--muted)}
+.pipestage .pipeicon{display:inline-block;width:20px;text-align:center;font-weight:800}
+.pipestage.done{color:var(--text)}.pipestage.done .pipeicon{color:#4ade80}
+.pipestage.running{color:var(--accent2);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pipestage.running .pipeicon{animation:pipepulse 1s ease-in-out infinite}
+.pipestage.failed{color:#f87171}
+@keyframes pipepulse{0%,100%{opacity:.35}50%{opacity:1}}
+/* Rang wala diff */
+.difflegend{display:flex;gap:8px;font-size:12px;margin:4px 0 8px}
+.diffbox{background:var(--pre-bg);border:1px solid var(--border);border-radius:12px;
+ max-height:260px;overflow:auto;padding:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.diffbox:empty::after{content:"Patch aane par diff yahan dikhega";color:var(--muted);
+ font-family:inherit;padding:4px 12px;display:block}
+.diffline{white-space:pre-wrap;word-break:break-word;padding:1px 12px;line-height:1.55}
+.diffadd{background:rgba(34,197,94,.15);color:#86efac}
+.diffdel{background:rgba(239,68,68,.14);color:#fca5a5}
+.diffhunk{color:var(--accent2);background:color-mix(in srgb,var(--accent) 16%,transparent);font-weight:700}
+.diffhead{color:var(--muted);font-weight:700}
+.diffctx{color:var(--muted)}
+/* Mobile IDE tabs: desktop par chhupe, chhoti screen par ek panel */
+.idetabs{display:none}
+@media(max-width:980px){
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .mockbody{grid-template-columns:96px minmax(0,1.1fr) minmax(0,1fr)}
+}
+@media(max-width:800px){
+ .mainnav{margin-left:0;order:3;width:100%}
+ .headright{margin-left:auto}
+ .mockbody{grid-template-columns:minmax(0,1fr)}
+ .mockfiles{display:none}
+ .mockcode{border-right:none;border-bottom:1px solid var(--border)}
+ .idetabs{display:flex;gap:6px;margin-bottom:10px}
+ .idetabs button{flex:1;margin:0;background:transparent;border:1px solid var(--border);
+  box-shadow:none;color:var(--muted)}
+ .idetabs button.sel{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));color:var(--on-accent)}
+ .ide{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 196px);min-height:440px}
+ .ide>main{min-height:0}
+ .ide>aside:first-child{max-height:none}
+ .ide[data-mobile-tab="files"]>main,.ide[data-mobile-tab="files"]>aside.agent{display:none}
+ .ide[data-mobile-tab="code"]>aside{display:none}
+ .ide[data-mobile-tab="agent"]>main,.ide[data-mobile-tab="agent"]>aside.filespanel{display:none}
+ .ide>aside.agent{grid-column:auto;overflow-y:auto}
+ .auth{margin-top:22px}
+}
+
+/* ===== Stage 2: templates gallery / viva quiz / error-fix ===== */
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.tplcard{display:flex;flex-direction:column;gap:4px}
+.tplcard h3{margin:.2em 0}.tplcard p{color:var(--muted);margin:.3em 0}
+.tplemoji{font-size:38px;line-height:1}
+.tpllearn{font-size:13.5px}.tpllearn b{color:var(--text)}
+.tplcard button{margin-top:auto;align-self:flex-start}
+.tplcard.locked{opacity:.82}
+.planbadge{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:99px;vertical-align:middle}
+.planbadge.free{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.5)}
+.planbadge.pro{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.55)}
+#tplmsg{font-weight:600;min-height:22px}
+.toolrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.toolrow button{flex:1;margin:0;white-space:nowrap}
+.toolbox{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px;
+ background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.toolbox[hidden]{display:none}
+.toolbox h4{margin:.1em 0 .5em}
+.toolbox label{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}
+.toolbox textarea{width:100%;margin:2px 0;min-height:56px;resize:vertical}
+.quizq{font-size:16.5px;font-weight:650;line-height:1.55}
+.quizopts{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.quizopt{text-align:left;background:transparent;color:var(--text);
+ border:1px solid var(--border);box-shadow:none;margin:0;padding:11px 14px}
+.quizopt:hover{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.quizinput{width:100%;margin:0}
+.quizresult{font-weight:750;padding:10px 13px;border-radius:11px;margin:10px 0}
+.quizresult.sahi{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.5)}
+.quizresult.galat{background:rgba(239,68,68,.13);color:#fca5a5;border:1px solid rgba(239,68,68,.5)}
+.quizscore{font-weight:800;font-size:17px}
+.teacherbox{border:1px solid var(--border);border-left:5px solid #f59e0b;
+ border-radius:12px;padding:12px 15px;margin:12px 0;line-height:1.65;
+ background:linear-gradient(160deg,color-mix(in srgb,#f59e0b 10%,var(--surface)),transparent)}
+.muted{color:var(--muted)}
+.toolbox input{width:100%;margin:2px 0}
+.sharelinkrow{margin:8px 0}.sharelinkrow input{width:100%}
+.sharerow{display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:7px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.sharerow small{color:var(--muted)}
+/* ===== Stage 4: ek-click Live link ===== */
+.livebtn{background:linear-gradient(135deg,#16a34a,#22d3ee);color:#fff;
+ font-weight:800;box-shadow:0 8px 22px -10px rgba(34,211,238,.8)}
+.wabtn{display:inline-block;background:#25d366;color:#06281a;font-weight:750;
+ padding:9px 14px;border-radius:10px;text-decoration:none;margin:3px 0}
+
+/* ===== Stage 5: desktop download + phone flow ===== */
+.downloadbtn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+ background:linear-gradient(135deg,#16a34a,#22d3ee);color:#fff;font-weight:800;
+ font-size:14px;padding:9px 15px;border-radius:11px;margin:3px;
+ box-shadow:0 6px 20px -8px rgba(34,211,238,.85);white-space:nowrap}
+.downloadbtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.downloadcta{display:inline-flex;align-items:center;text-decoration:none;
+ background:linear-gradient(135deg,#16a34a,#22d3ee);color:#fff;font-weight:800;
+ box-shadow:0 8px 26px -8px rgba(34,211,238,.85)}
+.downloadcta:hover{filter:brightness(1.12)}
+/* Phone (lagbhag 390px chaudai): kuch bhi screen se bahar na jaye,
+   tap karne ki jagah badi ho, input par zoom na mare (16px font) */
+@media(max-width:800px){
+ header{padding:10px 12px;gap:8px}
+ .brand{font-size:17px}
+ .downloadbtn{font-size:13px;padding:9px 11px}
+ .headright{gap:4px}
+ section{padding:18px 14px}
+ input,textarea{width:100%;margin:4px 0;font-size:16px}
+ .langpick{display:block;width:100%}
+ .langpick input{width:100%}
+ .langdrop{min-width:min(270px,86vw);max-width:86vw}
+ .card{min-width:0}
+ #setup .card{padding:16px}
+ #setup button{min-height:44px}
+ .herocta .ctabig,.herocta .ctaghost{flex:1 1 100%;text-align:center;justify-content:center;min-height:48px}
+ .toolrow button{flex:1 1 42%;white-space:normal;min-height:44px}
+ .idetabs button{min-height:44px}
+ #approve,#reject,#runagentbtn{min-height:44px}
+ .quizopt{min-height:44px}
+ .tplgrid{grid-template-columns:minmax(0,1fr)}
+ .themecards{grid-template-columns:minmax(0,1fr)}
+ .settingsmenu{max-width:86vw}
+ .dlgbox{width:min(440px,94vw)}
+ .bar button{min-height:40px}
+ #cmd{flex:1 1 60%}
+ .term{display:flex;flex-wrap:wrap;gap:6px}
+ .term pre{flex:1 1 100%}
+}
+@media(max-width:800px){
+ #who{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .localcard button{min-height:44px;width:100%;margin:8px 0 0}
+ .sharerow button{min-height:40px}
+ #steps details.lesson{padding:10px 12px}
+ .explist{padding-left:16px}
+}
+
+/* Password/API-key eye toggle */
+.pwfield{position:relative;display:block;width:100%}
+.pwfield input{width:100%;margin:4px 0;padding-right:48px}
+.eyebtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;
+ display:grid;place-items:center;background:transparent;border:none;box-shadow:none;
+ color:var(--muted);padding:0;margin:0;border-radius:9px}
+.eyebtn:hover{transform:translateY(-50%);color:var(--accent2);box-shadow:none;filter:none;
+ background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.eyebtn svg{display:block}
+.eyebtn svg[hidden]{display:none}
+
+/* Login hone par home page ka login box nahi dikhta */
+html.loggedin #authbox{display:none}
+#authbox[hidden]{display:none}
+
+/* Pricing plan cards: click par saari details */
+.plancard{cursor:pointer;text-align:left}
+.plancard.sel{border-color:var(--accent2);outline:2px solid var(--accent2);
+ box-shadow:0 18px 48px -14px var(--glow)}
+.planhint{color:var(--muted);font-weight:600;margin:2px 0 8px}
+.plandetailbtn{background:transparent;border:1px solid var(--border);box-shadow:none;
+ color:var(--accent2)}
+.plandetails{margin:12px 0;padding:14px;border-radius:13px;
+ background:color-mix(in srgb,var(--accent) 12%,var(--surface));
+ border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--border))}
+.plandetails[hidden]{display:none}
+.plandetails h4{margin:0 0 8px;color:var(--accent2)}
+.plandetails ul{margin:6px 0;padding-left:18px;line-height:1.7}
+.plancredits{list-style:none;padding-left:0}
+/* Humari-key wale plan alag pehchane jayein: badge + chamakti kinari */
+.plancard.ours{border-color:color-mix(in srgb,var(--accent2) 65%,var(--border))}
+.plancard.featured{outline:2px solid var(--accent2);
+ box-shadow:0 18px 48px -14px var(--glow)}
+.apibadge{display:inline-block;font-size:.62em;vertical-align:middle;
+ background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+ border-radius:999px;padding:3px 9px;font-weight:800}
+.apiline{font-weight:700;color:var(--accent2);margin:2px 0 4px}
+.planhighlight{font-weight:800;margin:2px 0}
+.creditbalance{font-weight:700;border:1px solid var(--border);border-radius:10px;
+ padding:8px 10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.creditbalance[hidden]{display:none}
+@media (max-width:640px){.plancard{width:100%}.plandetails{padding:12px}}
+.admintable{border-collapse:collapse;width:100%;overflow-x:auto;display:block}
+.admintable th,.admintable td{border:1px solid var(--border);padding:7px 9px;text-align:left}
+
+.sitefooter{position:relative;z-index:1;text-align:center;padding:26px 16px;color:var(--muted);border-top:1px solid var(--border);margin-top:30px}
+.sitefooter a{color:var(--accent2)}
+.linkbtn{background:none;border:none;box-shadow:none;color:var(--accent2);text-decoration:underline;padding:2px}
+.autorenew{display:block;margin:10px 0;font-weight:600}
+.dangerbtn{background:linear-gradient(135deg,#b91c1c,#dc2626)}
+.muted{color:var(--muted)}
+
+.mt14{margin-top:14px}.wauto{width:auto}.blockmy12{display:block;margin:12px 0}
+.docwrap{max-width:820px}.card560{max-width:560px}.mt30{margin-top:30px}
+.mainnav a.navbtn{background:transparent;border:1px solid transparent;color:var(--muted);
+ padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600}
+.mainnav a.navbtn:hover{color:var(--text);background:color-mix(in srgb,var(--accent) 16%,transparent)}

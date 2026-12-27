@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+data/
+tests/
+.git/
+__pycache__/
+*.db
+*.sqlite
+*.zip
+!download/DruscodarAI-Windows.zip
+tools/
+
+.secret
+*.pem
+*.key
+druscodar-backup-*.json

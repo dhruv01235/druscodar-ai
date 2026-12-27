@@ -74,7 +74,7 @@ class TestModelSelect(unittest.TestCase):
 
     def test_local_feedback_and_highlight(self):
         self.assertIn('id="localmsg"', HTML)
-        self.assertLess(HTML.index('id="localmsg"'), HTML.index("Step 2"),
+        self.assertLess(HTML.index('id="localmsg"'), HTML.index("Raasta 3"),
                         "local feedback Step-1 card mein hi dikhna chahiye")
         self.assertIn("markSelectedLocal", JS)
         self.assertIn("✅ Selected", JS)

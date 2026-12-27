@@ -18,12 +18,12 @@ def call(path,method="GET",body=None,token=None):
 class TestApi(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.code,cls.reg=call("/api/auth/register","POST",{"email":"api@test.in","password":"password123"})
+        cls.code,cls.reg=call("/api/auth/register","POST",{"email":"api@test.in","password":"MajbootPass123"})
         cls.token=cls.reg.get("token")
     def test_health(self):
         code,d=call("/api/health"); self.assertEqual(code,200); self.assertTrue(d["ok"])
     def test_plans(self):
-        code,d=call("/api/plans"); self.assertEqual(len(d["plans"]),3)
+        code,d=call("/api/plans"); self.assertEqual(len(d["plans"]),6)
     def test_register(self): self.assertIn(self.code,(200,409))
     def test_me(self):
         code,d=call("/api/me",token=self.token); self.assertEqual(d["email"],"api@test.in")
@@ -33,7 +33,7 @@ class TestApi(unittest.TestCase):
         code,d=call("/api/files",token=self.token); self.assertTrue(any(f["name"]=="main.py" for f in d["files"]))
     def test_agent_run(self):
         code,d=call("/api/agent/run","POST",{"prompt":"test task"},self.token)
-        self.assertEqual(len(d["steps"]),6)
+        self.assertEqual(len(d["steps"]),7)
     def test_terminal_blocked(self):
         code,d=call("/api/terminal","POST",{"command":"rm -rf /"},self.token)
         self.assertEqual(d["status"],"blocked")

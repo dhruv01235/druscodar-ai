@@ -9,3 +9,11 @@ __pycache__/
 *.sqlite
 *.zip
 .secret
+.env*
+
+*.pem
+*.key
+credentials*
+cloud.json
+druscodar-backup-*.json
+*.log

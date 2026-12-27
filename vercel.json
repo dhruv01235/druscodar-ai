@@ -1,3 +1,37 @@
-{"version":2,
- "builds":[{"src":"api/index.py","use":"@vercel/python","config":{"includeFiles":["static/**","dhruvcoder/**"],"maxDuration":60}}],
- "routes":[{"src":"/(.*)","dest":"/api/index.py"}]}
+{
+    "builds": [
+        {
+            "config": {
+                "includeFiles": [
+                    "static/**",
+                    "dhruvcoder/**"
+                ],
+                "maxDuration": 60
+            },
+            "src": "api/index.py",
+            "use": "@vercel/python"
+        },
+        {
+            "src": "download/**",
+            "use": "@vercel/static"
+        }
+    ],
+    "routes": [
+        {
+            "continue": true,
+            "headers": {
+                "Cache-Control": "public, max-age=3600",
+                "Content-Disposition": "attachment; filename=DruscodarAI-Windows.zip"
+            },
+            "src": "/download/(.*)"
+        },
+        {
+            "handle": "filesystem"
+        },
+        {
+            "dest": "/api/index.py",
+            "src": "/(.*)"
+        }
+    ],
+    "version": 2
+}

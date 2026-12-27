@@ -18,5 +18,5 @@ class Translate(unittest.TestCase):
         self.assertIn("SERIAL",joined)
     def test_logout_ui_hidden(self):
         js=open(os.path.join(os.path.dirname(__file__),"..","static","app.js")).read()
-        self.assertIn("authUI",js); self.assertIn("logoutbtn",js); self.assertIn("mfabtn",js)
+        self.assertIn("authUI",js); self.assertIn("logoutbtn",js); self.assertNotIn("mfabtn",js)
 if __name__=="__main__": unittest.main()

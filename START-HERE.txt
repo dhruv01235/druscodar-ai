@@ -1,12 +1,88 @@
-Druscodar AI - Windows par chalana (bina command likhe)
+Druscodar AI - Desktop Version (Windows laptop ke liye)
+========================================================
 
+Python install karne ki zaroorat NAHI hai - package ke andar
+apna Python (runtime folder) pehle se hai.
+
+CHALANA (ek click)
+------------------
 1. Zip par right-click karke "Extract All" karo.
-2. Extract hue folder mein START-Druscodar.bat par double-click karo.
-3. Browser apne aap khulega: http://127.0.0.1:8765
-4. Pehli baar Register karo. Setup wizard mein Ollama ke download kiye
-   models apne aap dikhenge - model par click karte hi select + save hoga.
-5. Agar purana version pehle chala tha, browser mein Ctrl+F5 dabao.
+   (Zip ke andar se seedha mat chalao, pehle extract karo.)
+2. Extract hue "DruscodarAI" folder mein START-Druscodar.bat
+   par double-click karo.
+3. Agar Windows "Windows protected your PC" dikhaye to
+   "More info" -> "Run anyway" dabao. (Ye isliye aata hai
+   kyunki ye chhota personal package hai, badi company ka
+   signed installer nahi hai.)
+4. Browser apne aap khulega: http://127.0.0.1:8765
+   Nahi khule to ye address browser mein khud likh do.
+5. Website wala hi email-password yahan chalega - ek hi
+   account hai, website par liya plan/credits yahan bhi
+   dikhega aur chalega. Account nahi hai to Register karo,
+   wahi account website par bhi chalega.
+   Pehle sirf desktop par account banaya tha? Pehle website
+   wale password se Login try karo; website par account hi
+   nahi hai to wahi email se Register karo - tumhari local
+   files yahi rahengi, plan website se jud jayega.
 6. Band karne ke liye kaali window mein Ctrl+C dabao.
+   Jab tak app use kar rahe ho, kaali window band mat karo.
 
-Python na ho to launcher khud bata dega aur download page khol dega.
-Install karte time "Add Python to PATH" par tick zaroor karna.
+MODEL SETUP
+-----------
+Register ke baad Model Setup wizard khulega:
+
+A) Local model (free, bina API key):
+   - Laptop par Ollama hai aur model download hai, to woh
+     khud dikhega. Model par click karo - select + save ho
+     jayega.
+   - Ollama nahi hai to: https://ollama.com/download se
+     install karo, phir Command Prompt (cmd) mein chalao:
+         ollama pull llama3.2
+     Phir app mein "Local models dhoondo" dobara dabao.
+
+B) Cloud API key:
+   - Provider chuno (Gemini, OpenAI, Groq, ...), API key
+     daalo, model select karke Save karo.
+   - Key encrypted save hoti hai, screen par dobara kabhi
+     poori nahi dikhti (sirf pehle-akhri akshar dikhte hain).
+
+LOCAL VERSION MEIN KYA EXTRA MILTA HAI
+--------------------------------------
+- Terminal aur Run button asal mein chalte hain (website wale
+  hosted version par ye security ke kaaran band rehte hain).
+- Python file hamesha chalegi - package ka apna Python use
+  hota hai. Dusri languages (Java, C, Node...) ke liye woh
+  tool laptop par installed hona chahiye, nahi to app saaf
+  bata dega.
+- Tumhari files/settings tumhare laptop par hi rehti hain:
+  app\data folder mein. Account, plan aur credits website
+  par rehte hain, isliye dono jagah ek jaise dikhte hain.
+- Internet na ho to paid credits nahi chalenge, lekin apna
+  local model (Ollama) ya apni API key se kaam chalega.
+- Website ka address badalna ho to Model Setup mein
+  "Website account" wale hisse se badal sakte ho.
+
+PHONE PAR USE KARNA
+-------------------
+Phone par desktop package nahi chalega. Phone ke browser
+mein website kholo, login karo, Model Setup mein Google
+Gemini chuno aur apni Gemini API key laga do. Poora app
+(prompt, approve, preview, samjhais, quiz) phone se chalega.
+
+UPDATE / BACKUP
+---------------
+- Naya version aaye to naya zip download karke extract karo,
+  aur purane folder se app\data folder naye folder ke app\
+  mein copy kar do - account, files aur settings aa jayenge.
+- Backup ke liye bas app\data folder copy kar lo. DHYAAN:
+  is folder mein tumhari encrypted API keys aur website
+  login token hai - backup kisi ko mat bhejo, apne paas
+  surakshit rakho.
+
+DIKKAT AAYE TO
+--------------
+- "Port pehle se use ho raha hai": app pehle se chal raha
+  hai, browser mein http://127.0.0.1:8765 kholo.
+- Page purana dikhe: browser mein Ctrl+F5 dabao.
+- Ollama model na dikhe: Ollama app chal raha hai ya nahi
+  dekho, phir Model Setup mein "Local models dhoondo" dabao.

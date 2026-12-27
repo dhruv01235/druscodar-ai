@@ -1,6 +1,6 @@
 """Language registry: 60+ coding languages with extensions, CodeMirror mode,
 starter template, comment style and safe run command."""
-import os, shutil
+import os, shutil, sys
 
 # id, name, extensions, codemirror mode file, mime, comment prefix, run argv template ({file},{base},{out})
 _RAW = [
@@ -162,6 +162,11 @@ def run_command(lang_id, path):
             cur.append(tok.format(file=path, base=base, out=out))
     steps.append(cur)
     tool = steps[0][0]
+    if tool in ("python3", "python"):
+        # Desktop package ka embedded Python hi use karo — laptop par
+        # alag Python installed ho ya na ho, Python file hamesha chalegi.
+        steps[0][0] = sys.executable
+        return steps, None
     if not shutil.which(tool):
         return None, f"{tool} is machine par installed nahi hai — {lang['name']} run nahi ho sakta. Install karke phir try karo."
     return steps, None

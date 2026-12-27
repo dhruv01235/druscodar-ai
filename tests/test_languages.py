@@ -53,8 +53,10 @@ class TestDetect(unittest.TestCase):
 
 class TestRunCommand(unittest.TestCase):
     def test_python(self):
+        # Stage 5: Python hamesha app ke apne Python (sys.executable) se
+        # chalta hai, taaki desktop package mein alag Python na chahiye.
         steps,err=languages.run_command("python","main.py")
-        self.assertIsNone(err); self.assertEqual(steps,[["python3","main.py"]])
+        self.assertIsNone(err); self.assertEqual(steps,[[sys.executable,"main.py"]])
     def test_c_compile_run(self):
         steps,err=languages.run_command("c","main.c")
         if err: self.skipTest(err)
@@ -116,7 +118,7 @@ class TestAgentLanguage(unittest.TestCase):
     def test_orchestrate_language(self):
         workspace.write_file(783,"main.cpp","int main(){return 0;}\n")
         r=agents.orchestrate(783,"improve karo","main.cpp","cpp")
-        self.assertEqual(r["language"],"C++"); self.assertEqual(len(r["steps"]),6)
+        self.assertEqual(r["language"],"C++"); self.assertEqual(len(r["steps"]),7)
     def test_comment_stamp_html(self):
         self.assertTrue(languages.comment_stamp("html","x").startswith("<!--"))
 

@@ -9,8 +9,11 @@ rebuilt clean: quality over breadth, no junk files, tested core.
 - **Patch safety**: diff view, approve/reject, git checkpoint before apply, rollback
 - **IDE**: file explorer, CodeMirror editor, sandboxed terminal (allowlist + approval, blocked commands)
 - **Model router**: OpenAI / Anthropic / Ollama via env keys, graceful demo mode without keys
-- **Auth**: hashed passwords (PBKDF2), sessions, optional TOTP MFA, persistent rate limiting
+- **Auth**: hashed passwords (PBKDF2), sessions, persistent rate limiting
 - **Security**: path-traversal protection, command approval, audit log, security headers
+- **Seekhne wale features**: 11 project templates (4 Free), viva quiz, error-fix teacher samjhais ke saath
+- **Share + Live**: project share link (bina login, code+samjhais+preview), ek-click 🌐 Live link (website ka live preview, WhatsApp par bhejo, kabhi bhi band karo); zip + assignment report PDF Pro mein
+- **Multi-file project (Pro)**: website = index.html + style.css + script.js alag files; preview/share/live mein teeno jod kar sandboxed dabbe mein chalti hain, bahari network band
 - **Sellable**: landing page, Free/Pro/Team pricing, Razorpay-ready billing hook (demo mode without keys), admin metrics
 - **DB**: SQLite local fallback; `DATABASE_URL` (Neon Postgres) set ho to persistent DB + workspace files DB mein (serverless/Vercel ke liye zaroori)
 
@@ -19,11 +22,15 @@ rebuilt clean: quality over breadth, no junk files, tested core.
 python3 app.py            # http://127.0.0.1:8765
 PORT=9000 python3 app.py
 ```
-No dependencies — Python 3.10+ standard library only. First registered user becomes admin.
+No dependencies — Python 3.10+ standard library only. Admin sirf tab banta hai jab `DHRUVCODER_FIRST_ADMIN=1` set ho aur pehla account bane.
 
 ## Env (optional)
-Copy `.env.example` values into your shell: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`,
-`OLLAMA_HOST`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`. Never commit real keys.
+Copy `.env.example` values into your shell. Zaroori production env:
+`DHRUVCODER_SECRET`, `DATABASE_URL` (Neon), `DEEPSEEK_API_KEY`, `QWEN_API_KEY`
+(API-hum-denge plans ke liye), `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`,
+`RAZORPAY_WEBHOOK_SECRET`. Khatarnak env kabhi production mein mat rakho:
+`DHRUVCODER_DEMO_BILLING`, `DHRUVCODER_FIRST_ADMIN`, `DHRUVCODER_ALLOW_EXEC`.
+Never commit real keys.
 
 ## Tests
 ```bash
@@ -31,8 +38,9 @@ python3 -m unittest discover tests -v
 ```
 
 ## Roadmap
-Team workspaces + invites, SSO, VS Code extension, desktop app, marketplace,
-real Razorpay checkout + webhooks, streaming agent output.
+Team workspaces + invites, SSO, VS Code extension, marketplace,
+streaming agent output. (Desktop app, Razorpay checkout + webhook,
+ek-account website+desktop ban chuke hain.)
 
 ## Languages (66)
 IDE mein language search + dropdown se switch karo — C, C++, Java, Python,
@@ -70,19 +78,35 @@ Pehli baar login par wizard khulta hai:
   `OLLAMA_ORIGINS=* ollama serve` chalao (Windows: env var set karke restart).
 
 ## Pricing
-- **Free** — ₹0: demo mode, core IDE, 6-agent pipeline
-- **Pro** — ₹499/month: apna model/API key, zyada agent runs
-- **Team** — ₹1,499/month: team workspace features (roadmap)
+- **Free** — ₹0: apna local model/API key ya demo, roz 20 runs
+- **Standard** — ₹149/month: ✅ API hum denge, 100 credits (roz max 15)
+- **Pro** — ₹399/month: ✅ API hum denge, 300 credits (roz max 40), zip/PDF/multi-file
+- **Team** — ₹1,199/month: ✅ API hum denge, 1000 credits (roz max 120)
+- **Pro (Apni Key)** — ₹99/month, **Team (Apni Key)** — ₹399/month: apna model/key, credit limit nahi
+- 1 credit = 1 pipeline, error-fix/quiz = 0.25 credit, 30 din par renew
 
 ## Screenshots
 Landing page par hero + pricing cards, IDE mein file explorer + editor +
 agent panel + patch diff, Model Setup wizard mein local/cloud model cards,
 Mood Theme page mein 12 premium theme preview cards dikhte hain.
 
-## Windows par chalana
-Zip/folder extract karke `START-Druscodar.bat` par double-click karo —
-browser apne aap `http://127.0.0.1:8765` kholega. Python na ho to launcher
-download page khol dega; install karte time "Add Python to PATH" tick karo.
+## Windows par chalana (desktop download)
+Site par **⬇️ Download (Windows)** button se `DruscodarAI-Windows.zip`
+(~11 MB) download karo. Zip extract karke `START-Druscodar.bat` par
+double-click karo — browser apne aap `http://127.0.0.1:8765` kholega.
+**Python alag se install karne ki zaroorat nahi** — package ke andar
+official embedded Python 3.12 runtime hai. Local version mein
+terminal/run chalta hai (hosted par security ke kaaran band rehta hai),
+Ollama models khud detect hote hain, data laptop par hi rehta hai
+(Windows: `%LOCALAPPDATA%\Druscodar`, baaki: `~/.druscodar`). Package dobara banana ho to:
+`python3 tools/build_desktop.py` (embedded Python python.org se aata
+hai, sha256 pinned/verified; data/.env/tests package mein kabhi nahi).
+
+## Phone par chalana
+Phone ke browser mein website kholo, login karo, Model Setup mein
+Google Gemini (ya koi bhi provider) chuno aur apni API key laga do —
+prompt, approve, preview, samjhais, quiz sab phone se chalega
+(mobile tabs: Files / Code / Agent).
 
 ## Linux / macOS par chalana
 ```bash
@@ -97,3 +121,15 @@ python3 app.py
 3. Hosted (HTTPS) site se laptop ka Ollama Chrome rok sakta hai; tab
    `OLLAMA_ORIGINS=*` set karke Ollama restart karo aur Chrome mein
    Local network access allow karo. Local run recommended hai.
+
+## Backup aur recovery (admin ke liye)
+
+1. Hafte mein ek baar Admin Panel se backup JSON download karke alag
+   surakshit jagah rakho (usmein password hash hai — kisi ko mat bhejo).
+2. Restore se pehle jaanch: `python3 tools/restore_backup.py backup.json`
+   (manifest count + sha256 verify hota hai, database chhua nahi jata).
+3. Asal restore: `DHRUVCODER_DB=/path/app.db python3 tools/restore_backup.py backup.json --apply`
+4. Purane login token tabhi chalenge jab server par wahi
+   `DHRUVCODER_SECRET` ho — secret ko password manager mein alag rakho.
+5. Code ka backup: har deploy se pehle private GitHub repo mein
+   commit + push karo. Sirf ek machine par code rakhna sabse bada risk hai.

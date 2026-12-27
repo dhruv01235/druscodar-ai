@@ -34,7 +34,7 @@ class StatelessAuth(unittest.TestCase):
             "assert security.verify_password('password123',row['password_hash'])\n"
             "print('ok')", self.env)
         self.assertEqual(out2, "ok")
-    def test_token_valid_after_db_wipe_same_secret(self):
+    def test_token_rejected_after_db_wipe_no_resurrect(self):
         out = run_proc(
             "from dhruvcoder import db,security\n"
             "db.init_db()\n"
@@ -46,7 +46,7 @@ class StatelessAuth(unittest.TestCase):
         out2 = run_proc(
             "from dhruvcoder import security\n"
             f"u=security.user_for_token({out!r})\n"
-            "assert u and u['email']=='c@d.com' and u['plan']=='pro', u\n"
+            "assert u is None, u  # claims se user zinda nahi hota (security audit)\n"
             "print('ok')", env2)
         self.assertEqual(out2, "ok")
     def test_tampered_and_wrong_secret_rejected(self):
