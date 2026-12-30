@@ -1,8 +1,9 @@
 # Druscodar AI
 
-Powerful, sellable AI coding-agent product — inspired by
-[dhruv01235/dhruvcoder-ai](https://github.com/dhruv01235/dhruvcoder-ai),
-rebuilt clean: quality over breadth, no junk files, tested core.
+**Live try karo: https://druscodar-ai.vercel.app** — roz 5 project bilkul free, bina API key.
+Coding project banao aur har line teacher ki tarah samjho — viva/exam quiz, error-fix samjhais, share link aur live preview ke saath. Students aur beginners ke liye.
+
+Plans: Free ₹0 (roz 5 project) · Standard ₹149 · Pro ₹399 · Team ₹1,199 (API hum denge) · Pro Apni Key ₹99 · Team Apni Key ₹399.
 
 ## Features
 - **6 agents**: planner, coder, reviewer, debugger, security, test — orchestrated pipeline
